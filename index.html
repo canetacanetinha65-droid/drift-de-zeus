@@ -3,37 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drift no Pátio</title>
+<title>Drift de Zeus — Menu Royale</title>
 <meta name="claude:search" content="Jogo de drift de carro em 3D visto de cima. O jogador derrapa num pátio de asfalto, soma pontos com combos e desvia de cones em partidas de 60 segundos. Funciona com toque ou teclado.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root{box-sizing:border-box;color-scheme:dark;--gold:#ffc400;--orange:#ff8a22;--panel:#0b1119eF;--line:#ffffff26}
+*{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:Bungee,Impact,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font-size:20px;text-shadow:2px 2px #000}
-#combo{position:fixed;top:18%;width:100%;text-align:center;color:#ffc400;font-size:28px;pointer-events:none;text-shadow:3px 3px #000}
-.b{position:fixed;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:3px solid #fff8;background:#0006;color:#fff;font:24px Bungee,sans-serif;touch-action:none}
-#esq{left:16px}#dir{left:104px}#mao{right:16px;width:96px;height:96px;font-size:15px;border-color:#ffc400}
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000b;text-align:center;padding:24px}
-#menu h1{margin:0;font-size:40px;color:#ffc400}
-#menu p{margin:0;font:16px/1.5 system-ui,sans-serif;max-width:32ch}
-#go{font:20px Bungee,sans-serif;background:#ffc400;color:#000;border:0;border-radius:8px;padding:14px 28px}
+#hud{position:fixed;z-index:2;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font-size:18px;text-shadow:2px 2px #000}
+#hud span{padding:6px 10px;border:1px solid #ffffff3c;border-radius:7px;background:#05090f9c}
+#combo{position:fixed;z-index:2;top:18%;width:100%;text-align:center;color:var(--gold);font-size:28px;pointer-events:none;text-shadow:3px 3px #000}
+.b{position:fixed;z-index:3;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:3px solid #fff8;background:#0008;color:#fff;font:24px Bungee,sans-serif;touch-action:none}
+#esq{left:16px}#dir{left:104px}#mao{right:16px;bottom:108px;width:80px;height:80px;font-size:15px;border-color:var(--gold)}#ace{right:16px;width:96px;height:96px;font-size:15px;border-color:#4ade80}
 .sem-toque .b{display:none}
-#menu{justify-content:safe center;overflow-y:auto;touch-action:pan-y;gap:12px}
-#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(340px,100%)}
-#carros button,#usar,#sair{font:13px Bungee,sans-serif;color:#fff;background:#24262c;border:3px solid #555;border-radius:8px;padding:10px}
-#carros button[aria-pressed=true]{border-color:#ffc400}
-.linha{display:flex;gap:8px;width:min(340px,100%)}
-input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
-#ace{right:16px;width:96px;height:96px;font-size:15px;border-color:#4ade80}
-#mao{right:16px;bottom:108px;width:80px;height:80px}
-#sair{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none}
-#som{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none;text-align:right;font:13px system-ui,sans-serif}
-#som iframe{display:block;border:0;width:200px;height:120px}#som a{color:#ffc400}
-.abas{display:flex;gap:8px}.abas button{font:14px Bungee,sans-serif;background:none;border:0;border-bottom:4px solid #555;color:#fff;padding:8px 18px}
-.abas button[aria-selected=true]{border-color:#ffc400;color:#ffc400}
-.aba{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(340px,100%)}
-[hidden]{display:none!important}#abrir{color:#ffc400;font:14px system-ui,sans-serif}
+#sair{position:fixed;z-index:4;left:16px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none;padding:10px 14px;border:2px solid #ffffff55;border-radius:8px;color:#fff;background:#111922;font:800 13px system-ui,sans-serif}
+#menu{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 18px);background:radial-gradient(ellipse at 75% 20%,#ff8a2222 0,transparent 42%),linear-gradient(135deg,#060b10f4,#141820e8 55%,#0b1019f2);backdrop-filter:blur(3px)}
+.royale-shell{width:min(600px,100%);margin:auto;padding:clamp(16px,4vw,28px);border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(150deg,#17212beF,#080e15f2);box-shadow:0 18px 65px #0009,0 0 38px #ff9a1620}
+.royale-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:900 12px/1.2 system-ui,sans-serif;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);transform:skew(-8deg);color:var(--gold);font:1000 18px system-ui,sans-serif;background:linear-gradient(145deg,#392911,#10161c)}.brand small{display:block;margin-top:4px;color:#9daab5;font-size:9px;letter-spacing:.2em}
+.status-chip{padding:7px 9px;border:1px solid #ffd23f57;border-radius:6px;color:#ffe19a;background:#34240d80;font:900 9px system-ui,sans-serif;letter-spacing:.1em;white-space:nowrap}#saldo{margin-top:6px;color:var(--gold);font:900 12px system-ui,sans-serif;text-align:right}
+.hero{padding:18px 0 12px}.hero-kicker{color:#ffbc43;font:900 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}
+#menu h1{margin:9px 0 6px;font:1000 clamp(32px,8vw,48px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}
+#msg{min-height:22px;margin:0;color:#b4c0ca;font:13px/1.5 system-ui,sans-serif}
+.abas{display:flex;margin:13px 0 14px;border-bottom:1px solid var(--line)}.abas button{padding:10px 13px;border:0;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font:900 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.aba{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}.section-title{margin-bottom:8px;color:#9eabb5;font:900 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#carros button,#usar{min-height:42px;padding:9px;border:1px solid #ffffff35;border-radius:7px;background:#111a22;color:#fff;font:800 11px system-ui,sans-serif;cursor:pointer}
+#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
+.linha{display:flex;gap:8px;width:100%}input{flex:1;min-width:0;padding:11px;border:1px solid #ffffff3b;border-radius:7px;background:#080e14;color:#fff;font:15px system-ui,sans-serif;user-select:text;-webkit-user-select:text}#usar{border-color:#ffc400;color:#ffc400}
+.match-info{display:flex;justify-content:space-between;gap:8px;margin-top:1px;padding:11px 12px;border:1px solid #ffffff1c;border-radius:7px;background:#050a10aa;color:#9ba8b2;font:11px system-ui,sans-serif}.match-info strong{color:#fff}
+#go{width:100%;min-height:54px;margin-top:16px;padding:13px 18px;border:0;border-radius:8px;background:linear-gradient(100deg,#ffd02f,#ff8427);color:#171006;font:1000 17px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 7px 23px #ff982b38;cursor:pointer}#go:active{transform:translateY(1px)}
+@media(max-width:420px){.royale-shell{padding:16px}.hero{padding:15px 0 10px}.match-info{font-size:10px}}
 </style>
 </head>
 <body>
@@ -47,15 +48,24 @@ input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border-radi
 <button id="sair">Lobby</button>
 
 <div id="menu">
-<h1>Drift no Pátio</h1>
-<p id="msg">Segure ACEL, vire e use DRIFT para derrapar. Bater em cone ou muro zera o combo.<br><br>Teclado: W ou ↑ acelera, A/D ou setas viram, espaço drift.<br>Controle: gatilho direito acelera, A/✕ drift.</p>
-<div id="saldo" style="color:#ffc400"></div>
-<div class="abas" role="tablist"><button id="tCarros" role="tab" aria-selected="true">Carros</button><button id="tCod" role="tab" aria-selected="false">Códigos</button></div>
-<div class="aba" id="pCarros"><div id="carros"></div></div>
-<div class="aba" id="pCod" hidden>
-<div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div>
-</div>
-<button id="go">Jogar</button>
+  <div class="royale-shell">
+    <header class="royale-head">
+      <div class="brand"><span class="brand-mark">DZ</span><span>DRIFT DE ZEUS<small>ARENA DO PÁTIO</small></span></div>
+      <div><div class="status-chip">MODO ROYALE · SOLO</div><div id="saldo">Moedas: 0</div></div>
+    </header>
+    <section class="hero">
+      <div class="hero-kicker">Lobby Royale · corrida solo</div>
+      <h1>DRIFT <span>ROYALE</span></h1>
+      <p id="msg">Segure ACEL, vire e use DRIFT para derrapar. Faça combos e desvie dos cones.</p>
+    </section>
+    <div class="abas" role="tablist" aria-label="Menu principal"><button id="tabRoyale" role="tab" aria-selected="true">Menu Royale</button></div>
+    <div class="aba" id="pRoyale" role="tabpanel">
+      <section><div class="section-title">Garagem · escolha seu carro</div><div id="carros"></div></section>
+      <section><div class="section-title">Resgatar código</div><div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div></section>
+      <div class="match-info"><span>MAPA <strong>Pátio original</strong></span><span>PARTIDA <strong>60 segundos</strong></span><span>COMBO <strong>até x5</strong></span></div>
+    </div>
+    <button id="go">Jogar agora</button>
+  </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -170,10 +180,8 @@ $('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('bu
 b.textContent=c.nome+(tem?'':' 🔒 '+PRECO[c.nome]);b.setAttribute('aria-pressed',c===C);
 b.onclick=()=>{if(!tem){const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
 save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}))}
-$('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar';$('menu').style.display='flex'};
+$('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar agora';$('menu').style.display='flex'};
 escolhe(C);
-function aba(cod){$('pCod').hidden=!cod;$('pCarros').hidden=cod;$('tCod').setAttribute('aria-selected',cod);$('tCarros').setAttribute('aria-selected',!cod)}
-$('tCarros').onclick=()=>aba(false);$('tCod').onclick=()=>aba(true);
 $('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z]/gi,'').toUpperCase();
 if(c!=='PAREDAO'&&c!=='GRANA'){$('msg').textContent='Código inválido.';return}
 if(save.usados.includes(c)){$('msg').textContent='Você já usou esse código.';return}
