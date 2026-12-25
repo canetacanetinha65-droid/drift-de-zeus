@@ -7,34 +7,30 @@
 <meta name="claude:search" content="Jogo de drift de carro em 3D visto de cima. O jogador derrapa num pátio de asfalto, soma pontos com combos e desvia de cones em partidas de 60 segundos. Funciona com toque ou teclado.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;color-scheme:dark;--gold:#ffc400;--orange:#ff8a22;--panel:#0b1119eF;--line:#ffffff26}
+:root{box-sizing:border-box;color-scheme:dark;--gold:#ffc400;--orange:#ff8a22;--line:#ffffff25}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:Bungee,Impact,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:system-ui,Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;z-index:2;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font-size:18px;text-shadow:2px 2px #000}
-#hud span{padding:6px 10px;border:1px solid #ffffff3c;border-radius:7px;background:#05090f9c}
-#combo{position:fixed;z-index:2;top:18%;width:100%;text-align:center;color:var(--gold);font-size:28px;pointer-events:none;text-shadow:3px 3px #000}
-.b{position:fixed;z-index:3;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:3px solid #fff8;background:#0008;color:#fff;font:24px Bungee,sans-serif;touch-action:none}
-#esq{left:16px}#dir{left:104px}#mao{right:16px;bottom:108px;width:80px;height:80px;font-size:15px;border-color:var(--gold)}#ace{right:16px;width:96px;height:96px;font-size:15px;border-color:#4ade80}
+#hud{position:fixed;z-index:2;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font:900 15px system-ui,sans-serif;text-shadow:2px 2px #000}
+#hud span{padding:6px 9px;border:1px solid #ffffff3c;border-radius:7px;background:#05090fbd}
+#combo{position:fixed;z-index:2;top:18%;width:100%;text-align:center;color:var(--gold);font:1000 28px system-ui,sans-serif;pointer-events:none;text-shadow:3px 3px #000}
+.b{position:fixed;z-index:3;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:2px solid #fff9;background:#07111bcf;color:#fff;font:900 19px system-ui,sans-serif;touch-action:none;backdrop-filter:blur(4px)}
+.b.pressed{transform:scale(.95);background:#25313c}#esq{left:16px}#dir{left:104px}#mao{right:16px;bottom:108px;width:80px;height:80px;font-size:14px;border-color:var(--gold)}#ace{right:16px;width:96px;height:96px;font-size:14px;border-color:#4ade80}
 .sem-toque .b{display:none}
-#sair{position:fixed;z-index:4;left:16px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none;padding:10px 14px;border:2px solid #ffffff55;border-radius:8px;color:#fff;background:#111922;font:800 13px system-ui,sans-serif}
-#menu{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 18px);background:radial-gradient(ellipse at 75% 20%,#ff8a2222 0,transparent 42%),linear-gradient(135deg,#060b10f4,#141820e8 55%,#0b1019f2);backdrop-filter:blur(3px)}
-.royale-shell{width:min(600px,100%);margin:auto;padding:clamp(16px,4vw,28px);border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(150deg,#17212beF,#080e15f2);box-shadow:0 18px 65px #0009,0 0 38px #ff9a1620}
-.royale-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font:900 12px/1.2 system-ui,sans-serif;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);transform:skew(-8deg);color:var(--gold);font:1000 18px system-ui,sans-serif;background:linear-gradient(145deg,#392911,#10161c)}.brand small{display:block;margin-top:4px;color:#9daab5;font-size:9px;letter-spacing:.2em}
-.status-chip{padding:7px 9px;border:1px solid #ffd23f57;border-radius:6px;color:#ffe19a;background:#34240d80;font:900 9px system-ui,sans-serif;letter-spacing:.1em;white-space:nowrap}#saldo{margin-top:6px;color:var(--gold);font:900 12px system-ui,sans-serif;text-align:right}
-.hero{padding:18px 0 12px}.hero-kicker{color:#ffbc43;font:900 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}
-#menu h1{margin:9px 0 6px;font:1000 clamp(32px,8vw,48px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}
-#msg{min-height:22px;margin:0;color:#b4c0ca;font:13px/1.5 system-ui,sans-serif}
-.abas{display:flex;margin:13px 0 14px;border-bottom:1px solid var(--line)}.abas button{padding:10px 13px;border:0;border-bottom:2px solid var(--gold);background:transparent;color:var(--gold);font:900 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.aba{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}.section-title{margin-bottom:8px;color:#9eabb5;font:900 10px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#carros button,#usar{min-height:42px;padding:9px;border:1px solid #ffffff35;border-radius:7px;background:#111a22;color:#fff;font:800 11px system-ui,sans-serif;cursor:pointer}
-#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
-.linha{display:flex;gap:8px;width:100%}input{flex:1;min-width:0;padding:11px;border:1px solid #ffffff3b;border-radius:7px;background:#080e14;color:#fff;font:15px system-ui,sans-serif;user-select:text;-webkit-user-select:text}#usar{border-color:#ffc400;color:#ffc400}
-.match-info{display:flex;justify-content:space-between;gap:8px;margin-top:1px;padding:11px 12px;border:1px solid #ffffff1c;border-radius:7px;background:#050a10aa;color:#9ba8b2;font:11px system-ui,sans-serif}.match-info strong{color:#fff}
-#go{width:100%;min-height:54px;margin-top:16px;padding:13px 18px;border:0;border-radius:8px;background:linear-gradient(100deg,#ffd02f,#ff8427);color:#171006;font:1000 17px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 7px 23px #ff982b38;cursor:pointer}#go:active{transform:translateY(1px)}
-@media(max-width:420px){.royale-shell{padding:16px}.hero{padding:15px 0 10px}.match-info{font-size:10px}}
+#sair{position:fixed;z-index:4;left:16px;top:calc(env(safe-area-inset-top,0px) + 48px);display:none;padding:9px 12px;border:1px solid #ffffff66;border-radius:8px;background:#101821;color:white;font:800 12px system-ui,sans-serif}
+#toggleSom{position:fixed;z-index:4;right:12px;top:calc(env(safe-area-inset-top,0px) + 48px);padding:8px 10px;border:1px solid #ffd23f66;border-radius:8px;background:#101821e8;color:#ffd23f;font:800 11px system-ui,sans-serif}
+#menu{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 14px) 13px calc(env(safe-area-inset-bottom,0px) + 14px);background:radial-gradient(ellipse at 78% 18%,#ff8a2225 0,transparent 42%),linear-gradient(135deg,#060b10f2,#141820e9 55%,#0b1019f4);backdrop-filter:blur(3px)}
+.royale-shell{width:min(620px,100%);margin:auto;padding:clamp(14px,3vw,22px);border:1px solid #ffffff31;border-radius:15px;background:linear-gradient(150deg,#17212bf0,#080e15f2);box-shadow:0 18px 65px #0009,0 0 38px #ff9a1620}
+.royale-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;color:white;font:950 12px/1.15 system-ui,sans-serif;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--gold);transform:skew(-8deg);background:linear-gradient(145deg,#392911,#10161c);color:var(--gold);font:1000 17px system-ui,sans-serif}.brand small{display:block;margin-top:4px;color:#a1adb7;font-size:9px;letter-spacing:.19em}.status{display:flex;align-items:flex-end;flex-direction:column;gap:4px}.status-chip{padding:6px 8px;border:1px solid #ffd23f57;border-radius:6px;background:#34240d80;color:#ffe19a;font:900 9px system-ui,sans-serif;letter-spacing:.1em;white-space:nowrap}#saldo{color:var(--gold);font:900 11px system-ui,sans-serif}
+.hero{padding:13px 0 8px}.hero-kicker{color:#ffbc43;font:900 9px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}#menu h1{margin:7px 0 4px;color:#fff;font:1000 clamp(30px,7vw,43px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}#msg{min-height:19px;margin:0;color:#b4c0ca;font:12px/1.45 system-ui,sans-serif}
+.abas{display:flex;margin:9px 0 10px;border-bottom:1px solid var(--line)}.abas button{padding:8px 11px;border:0;border-bottom:2px solid var(--gold);background:none;color:var(--gold);font:900 9px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.aba{display:flex;flex-direction:column;gap:9px;width:100%}.profile-card{display:grid;grid-template-columns:37px minmax(0,1fr);gap:5px 9px;align-items:center;padding:9px 10px;border:1px solid #ffffff20;border-radius:9px;background:#050a10a6}.profile-icon{grid-row:1/4;display:grid;place-items:center;width:35px;height:35px;border-radius:8px;background:linear-gradient(145deg,#ffd23f,#ff8427);color:#14100a;font:1000 15px system-ui,sans-serif}.profile-label,.section-title{color:#a5b1ba;font:900 9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}.profile-line{display:flex;gap:6px;grid-column:2}.profile-line input{min-width:0;flex:1;padding:7px 8px;border:1px solid #ffffff2c;border-radius:6px;background:#0b1118;color:#fff;font:13px system-ui,sans-serif;user-select:text;-webkit-user-select:text}.profile-line button{padding:7px 9px;border:1px solid #ffd23f77;border-radius:6px;background:#29210e;color:#ffd23f;font:800 10px system-ui,sans-serif}.profile-note{grid-column:2;color:#74818c;font:9px system-ui,sans-serif}.section-title{margin:1px 0 6px}
+#carros{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#carros button,#usar{min-height:34px;padding:7px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#fff;font:800 10px system-ui,sans-serif}#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
+.options{display:flex;flex-wrap:wrap;gap:6px}.paint-option{width:27px;height:27px;border:2px solid #ffffff4a;border-radius:50%;padding:0}.paint-option[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}.wheel-option{padding:6px 8px;border:1px solid #ffffff29;border-radius:6px;background:#111a22;color:#bdc7d0;font:800 9px system-ui,sans-serif}.wheel-option[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.custom-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.custom-row .section-title{margin:0}
+.linha{display:flex;gap:7px;width:100%}input#cod{flex:1;min-width:0;padding:9px;border:1px solid #ffffff34;border-radius:6px;background:#080e14;color:#fff;font:14px system-ui,sans-serif;user-select:text;-webkit-user-select:text}#usar{padding:7px 11px;border-color:#ffc400;color:#ffc400}
+.match-info{display:flex;justify-content:space-between;gap:5px;padding:8px 9px;border:1px solid #ffffff1c;border-radius:6px;background:#050a10aa;color:#9ba8b2;font:9px system-ui,sans-serif}.match-info strong{color:#fff}
+#go{width:100%;min-height:48px;margin-top:10px;padding:11px 16px;border:0;border-radius:7px;background:linear-gradient(100deg,#ffd02f,#ff8427);color:#171006;font:1000 15px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 7px 23px #ff982b38}#go:active{transform:translateY(1px)}
+@media(max-width:390px){.royale-shell{padding:12px}.profile-card{padding:7px}.match-info{font-size:8px}}
 </style>
 </head>
 <body>
@@ -45,24 +41,24 @@ canvas{display:block;width:100%;height:100%}
 <button class="b" id="dir" aria-label="Virar à direita">▶</button>
 <button class="b" id="mao">DRIFT</button>
 <button class="b" id="ace">ACEL</button>
-<button id="sair">Lobby</button>
+<button id="sair">Menu Royale</button>
+<button id="toggleSom" aria-label="Ligar ou desligar efeitos sonoros">Som: ligado</button>
 
 <div id="menu">
   <div class="royale-shell">
     <header class="royale-head">
       <div class="brand"><span class="brand-mark">DZ</span><span>DRIFT DE ZEUS<small>ARENA DO PÁTIO</small></span></div>
-      <div><div class="status-chip">MODO ROYALE · SOLO</div><div id="saldo">Moedas: 0</div></div>
+      <div class="status"><span class="status-chip">MODO ROYALE · SOLO</span><span id="perfilBadge">Piloto</span><div id="saldo">Moedas: 0</div></div>
     </header>
-    <section class="hero">
-      <div class="hero-kicker">Lobby Royale · corrida solo</div>
-      <h1>DRIFT <span>ROYALE</span></h1>
-      <p id="msg">Segure ACEL, vire e use DRIFT para derrapar. Faça combos e desvie dos cones.</p>
-    </section>
+    <section class="hero"><div class="hero-kicker">Lobby Royale · corrida solo</div><h1>DRIFT <span>ROYALE</span></h1><p id="msg">Crie seu perfil local, personalize seu carro e entre na corrida.</p></section>
     <div class="abas" role="tablist" aria-label="Menu principal"><button id="tabRoyale" role="tab" aria-selected="true">Menu Royale</button></div>
     <div class="aba" id="pRoyale" role="tabpanel">
+      <section class="profile-card"><span class="profile-icon">DZ</span><label class="profile-label" for="nomePerfil">Perfil neste aparelho</label><div class="profile-line"><input id="nomePerfil" maxlength="18" placeholder="Seu apelido" autocomplete="nickname"><button id="salvarPerfil">Salvar</button></div><small class="profile-note" id="perfilNota">Progresso e personalizações ficam salvos neste navegador.</small></section>
       <section><div class="section-title">Garagem · escolha seu carro</div><div id="carros"></div></section>
+      <section><div class="custom-row"><div class="section-title">Personalize a lataria</div></div><div id="cores" class="options" aria-label="Cores da lataria"></div></section>
+      <section><div class="section-title">Estilo das rodas</div><div id="coresRodas" class="options" aria-label="Cores das rodas"></div></section>
       <section><div class="section-title">Resgatar código</div><div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div></section>
-      <div class="match-info"><span>MAPA <strong>Pátio original</strong></span><span>PARTIDA <strong>60 segundos</strong></span><span>COMBO <strong>até x5</strong></span></div>
+      <div class="match-info"><span>MAPA <strong>Pátio</strong></span><span>PARTIDA <strong>60s</strong></span><span>COMBO <strong>até x5</strong></span></div>
     </div>
     <button id="go">Jogar agora</button>
   </div>
@@ -97,6 +93,23 @@ try{rec=+localStorage.getItem('rec')||0}catch(e){}
 function tam(){W=innerWidth;H=cv.clientHeight;rd.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
 addEventListener('resize',tam);tam();
 const k={};
+let audioCtx=null,audioMaster=null,motorOsc=null,motorGain=null,motorFilter=null,pneuSource=null,pneuGain=null,pneuFilter=null,somLigado=true,ultimoImpacto=0;
+try{somLigado=localStorage.getItem('somLigado')!=='false'}catch(e){}
+function ligarAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+    if(!audioCtx){audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=0;audioMaster.connect(audioCtx.destination);
+      motorOsc=audioCtx.createOscillator();motorOsc.type='sawtooth';motorFilter=audioCtx.createBiquadFilter();motorFilter.type='lowpass';motorFilter.frequency.value=240;motorGain=audioCtx.createGain();motorGain.gain.value=0;motorOsc.connect(motorFilter);motorFilter.connect(motorGain);motorGain.connect(audioMaster);motorOsc.start();
+      const n=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=Math.random()*2-1;
+      pneuSource=audioCtx.createBufferSource();pneuSource.buffer=buf;pneuSource.loop=true;pneuFilter=audioCtx.createBiquadFilter();pneuFilter.type='bandpass';pneuFilter.frequency.value=950;pneuFilter.Q.value=.65;pneuGain=audioCtx.createGain();pneuGain.gain.value=0;pneuSource.connect(pneuFilter);pneuFilter.connect(pneuGain);pneuGain.connect(audioMaster);pneuSource.start();
+    }
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    audioMaster.gain.setTargetAtTime(somLigado&&rodando?.72:0,audioCtx.currentTime,.08);
+  }catch(e){}
+}
+function atualizarAudio(vel,derrapando){if(!audioCtx||!motorOsc||audioCtx.state==='closed')return;const t=audioCtx.currentTime;motorOsc.frequency.setTargetAtTime(48+Math.min(150,vel*.42),t,.08);motorGain.gain.setTargetAtTime(rodando?.018+Math.min(.025,vel/9000):0,t,.1);pneuGain.gain.setTargetAtTime(rodando&&derrapando?.035:0,t,.07);audioMaster.gain.setTargetAtTime(somLigado&&rodando?.72:0,t,.08)}
+function silenciarAudio(){if(!audioCtx||!audioMaster)return;const t=audioCtx.currentTime;audioMaster.gain.setTargetAtTime(0,t,.06);motorGain.gain.setTargetAtTime(0,t,.06);pneuGain.gain.setTargetAtTime(0,t,.06)}
+function somBatida(){if(!audioCtx||!somLigado||!rodando||audioCtx.state==='closed')return;const t=audioCtx.currentTime;if(t-ultimoImpacto<.22)return;ultimoImpacto=t;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(125,t);osc.frequency.exponentialRampToValueAtTime(42,t+.16);gain.gain.setValueAtTime(.18,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain);gain.connect(audioMaster);osc.start(t);osc.stop(t+.19)}
 const mapa={ArrowUp:'ace',KeyW:'ace',ArrowLeft:'esq',ArrowRight:'dir',KeyA:'esq',KeyD:'dir',Space:'mao',ShiftLeft:'mao',ShiftRight:'mao'};
 const toque=sim=>document.body.classList.toggle('sem-toque',!sim);
 toque(!matchMedia('(pointer:fine)').matches);
@@ -113,8 +126,8 @@ for(const i of['esq','dir','mao','ace'])if(agora[i]!==!!antes[i])k[i]=agora[i]?1
 if(agora.go&&!antes.go&&!rodando&&performance.now()-fimEm>800)$('go').click();
 Object.assign(antes,agora)}
 for(const id of['esq','dir','mao','ace']){const b=$(id);
-b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k[id]=1};
-b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>k[id]=0}
+b.onpointerdown=e=>{e.preventDefault();k[id]=1;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(err){}};
+const solta=()=>{k[id]=0;b.classList.remove('pressed')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=solta;b.addEventListener('contextmenu',e=>e.preventDefault())}
 function reset(){
 car={x:M/2,y:M/2,a:-Math.PI/2,vx:0,vy:0};
 cones=[];while(cones.length<28){const x=100+Math.random()*(M-200),y=100+Math.random()*(M-200);if(Math.hypot(x-M/2,y-M/2)>220)cones.push({x,y})}
@@ -130,9 +143,10 @@ lado*=Math.exp(-(k.mao?C.solta:5)*dt);
 car.vx=fx*frente-fy*lado;car.vy=fy*frente+fx*lado;
 fx=Math.cos(car.a);fy=Math.sin(car.a);
 car.x+=car.vx*dt;car.y+=car.vy*dt;
-for(const e of['x','y']){if(car[e]<20||car[e]>M-20){car[e]=Math.max(20,Math.min(M-20,car[e]));car['v'+e]*=-.4;perde()}}
-for(const c of cones){const dx=c.x-car.x,dy=c.y-car.y;if(Math.hypot(dx,dy)<24){c.x+=dx*2;c.y+=dy*2;car.vx*=.6;car.vy*=.6;perde()}}
+for(const e of['x','y']){if(car[e]<20||car[e]>M-20){car[e]=Math.max(20,Math.min(M-20,car[e]));car['v'+e]*=-.4;perde();somBatida()}}
+for(const c of cones){const dx=c.x-car.x,dy=c.y-car.y;if(Math.hypot(dx,dy)<24){c.x+=dx*2;c.y+=dy*2;car.vx*=.6;car.vy*=.6;perde();somBatida()}}
 const vel=Math.hypot(car.vx,car.vy),ang=Math.abs(Math.atan2(-car.vx*fy+car.vy*fx,car.vx*fx+car.vy*fy));
+atualizarAudio(vel,vel>110&&ang>.28&&ang<2);
 if(vel>110&&ang>.28&&ang<2){
 combo+=vel*ang*dt*.4;mult=Math.min(5,1+Math.floor(combo/250));parado=0;
 for(const s of[-11,11])marca(car.x-fx*13-fy*s,car.y-fy*13+fx*s,car.a);
@@ -144,7 +158,7 @@ rodando=false;fimEm=performance.now();pts+=Math.round(combo*mult);combo=0;
 const novo=pts>rec;if(novo){rec=pts;try{localStorage.setItem('rec',rec)}catch(e){}}
 const ganho=Math.floor(pts/20);save.moedas+=ganho;grava();
 $('msg').textContent=(novo?'Novo recorde! ':'')+'Você fez '+pts+' pontos e ganhou '+ganho+' moedas. Recorde: '+rec+'.';
-$('go').textContent='Jogar de novo';$('menu').style.display='flex'}
+silenciarAudio();$('go').textContent='Jogar de novo';$('menu').style.display='flex'}
 function desenha(){
 carro.position.set(car.x,0,car.y);carro.rotation.y=-car.a;
 const v=(k.dir?1:0)-(k.esq?1:0);rodas[0].rotation.y=rodas[1].rotation.y=-v*.45;
@@ -166,21 +180,30 @@ const CARROS=[
 {nome:'Foguete',cor:0xe5322d,acel:1.25,giro:.9,solta:1.4},
 {nome:'Sabão',cor:0x2f80ed,acel:.95,giro:1.15,solta:.7},
 {nome:'Paredão',cor:0x8b3dff,acel:1.05,giro:1,solta:1,som:true}];
-let C=CARROS[0],save={moedas:0,carros:['Canário'],usados:[]};
+let C=CARROS[0],save={moedas:0,carros:['Canário'],usados:[],perfil:null,personalizacoes:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem('garagem')))}catch(e){}
+if(!Array.isArray(save.carros))save.carros=['Canário'];if(!Array.isArray(save.usados))save.usados=[];if(!save.personalizacoes||typeof save.personalizacoes!=='object')save.personalizacoes={};
+if(!save.perfil||typeof save.perfil!=='object')save.perfil={nome:'Piloto',id:'DZ-'+Math.random().toString(36).slice(2,7).toUpperCase()};if(!save.perfil.nome)save.perfil.nome='Piloto';if(!save.perfil.id)save.perfil.id='DZ-'+Math.random().toString(36).slice(2,7).toUpperCase();
+try{localStorage.setItem('garagem',JSON.stringify(save))}catch(e){}
 const PRECO={Foguete:200,'Sabão':350,'Paredão':800};
 function grava(){try{localStorage.setItem('garagem',JSON.stringify(save))}catch(e){}lista()}
 const pintura=carro.children.filter(m=>m.material.color.getHex()===0xffc400);
 const paredao=new T.Group();carro.add(paredao);
 caixa(12,14,24,0x111111,-15,24,0,paredao);
 for(const z of[-6,6]){caixa(1,8,8,0xbbbbbb,-21.5,25,z,paredao);caixa(1,4,4,0x222222,-22.2,25,z,paredao)}
-function escolhe(c){C=c;for(const m of pintura)m.material.color.setHex(c.cor);paredao.visible=!!c.som;lista()}
+const CORES_CARRO=[{nome:'Amarelo',cor:0xffc400},{nome:'Vermelho',cor:0xe5322d},{nome:'Azul',cor:0x2f80ed},{nome:'Verde',cor:0x36a86b},{nome:'Roxo',cor:0x8b3dff},{nome:'Branco',cor:0xe8e8e8}];
+const CORES_RODA=[{nome:'Preta',cor:0x111111},{nome:'Prata',cor:0xb8c1c8},{nome:'Bronze',cor:0x9a6035}];
+function confCarro(){if(!save.personalizacoes[C.nome])save.personalizacoes[C.nome]={cor:C.cor,roda:0x111111};return save.personalizacoes[C.nome]}
+function aplicaPersonalizacao(){const x=confCarro();for(const m of pintura)m.material.color.setHex(x.cor??C.cor);for(const r of rodas)r.material.color.setHex(x.roda??0x111111)}
+function renderCustom(){if(!$('cores'))return;const x=confCarro();$('cores').replaceChildren(...CORES_CARRO.map(o=>{const b=document.createElement('button');b.type='button';b.className='paint-option';b.title=o.nome;b.setAttribute('aria-label','Pintura '+o.nome);b.setAttribute('aria-pressed',(x.cor??C.cor)===o.cor);b.style.background='#'+o.cor.toString(16).padStart(6,'0');b.onclick=()=>{confCarro().cor=o.cor;aplicaPersonalizacao();grava()};return b}));$('coresRodas').replaceChildren(...CORES_RODA.map(o=>{const b=document.createElement('button');b.type='button';b.className='wheel-option';b.textContent=o.nome;b.setAttribute('aria-pressed',(x.roda??0x111111)===o.cor);b.onclick=()=>{confCarro().roda=o.cor;aplicaPersonalizacao();grava()};return b}))}
+function renderPerfil(){$('nomePerfil').value=save.perfil.nome;$('perfilBadge').textContent=save.perfil.nome;$('perfilNota').textContent='Perfil local · '+save.perfil.id+' · salvo neste aparelho'}
+function escolhe(c){C=c;paredao.visible=!!c.som;aplicaPersonalizacao();lista()}
 function lista(){$('saldo').textContent='Moedas: '+save.moedas;
 $('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('button'),tem=save.carros.includes(c.nome);
-b.textContent=c.nome+(tem?'':' 🔒 '+PRECO[c.nome]);b.setAttribute('aria-pressed',c===C);
+b.textContent=c.nome+(tem?'':' · '+PRECO[c.nome]+' moedas');b.setAttribute('aria-pressed',c===C);
 b.onclick=()=>{if(!tem){const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
-save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}))}
-$('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar agora';$('menu').style.display='flex'};
+save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}));renderCustom();renderPerfil()}
+$('sair').onclick=()=>{rodando=false;silenciarAudio();$('sair').style.display='none';$('go').textContent='Jogar agora';$('menu').style.display='flex'};
 escolhe(C);
 $('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z]/gi,'').toUpperCase();
 if(c!=='PAREDAO'&&c!=='GRANA'){$('msg').textContent='Código inválido.';return}
@@ -190,7 +213,14 @@ if(c==='GRANA'){save.moedas+=500;$('msg').textContent='Ganhou 500 moedas!'}
 else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').textContent='Paredão liberado!';escolhe(CARROS[3])}
 $('cod').value='';grava()};
 $('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
-$('go').onclick=()=>{document.activeElement.blur();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true};
+
+$('salvarPerfil').onclick=()=>{const nome=$('nomePerfil').value.trim().slice(0,18);if(!nome){$('msg').textContent='Digite um apelido para seu perfil.';return}$('nomePerfil').value=nome;save.perfil.nome=nome;grava();$('msg').textContent='Perfil local salvo neste aparelho.'};
+$('nomePerfil').onkeydown=e=>{if(e.key==='Enter')$('salvarPerfil').click()};
+$('tabRoyale').onclick=()=>{$('pRoyale').hidden=false;$('tabRoyale').setAttribute('aria-selected','true')};
+function atualizaBotaoSom(){$('toggleSom').textContent=somLigado?'Som: ligado':'Som: desligado';$('toggleSom').setAttribute('aria-pressed',String(somLigado))}
+$('toggleSom').onclick=()=>{somLigado=!somLigado;try{localStorage.setItem('somLigado',String(somLigado))}catch(e){}atualizaBotaoSom();if(somLigado&&rodando)ligarAudio();else silenciarAudio()};
+atualizaBotaoSom();renderPerfil();
+$('go').onclick=()=>{document.activeElement.blur();ligarAudio();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true;ligarAudio()};
 reset();requestAnimationFrame(laco);
 </script>
 </body>
