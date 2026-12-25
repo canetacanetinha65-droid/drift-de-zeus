@@ -13,11 +13,11 @@ Abra `index.html` em um navegador moderno com suporte a WebGL e conexão à inte
 - **Espaço** ou **Shift**: derrapar
 - **Celular/tablet**: use os controles na tela
 
-As partidas duram 60 segundos. Evite cones e paredes para manter o combo.
+O modo é livre e não tem cronômetro nem encerramento automático. Use **Menu Royale** quando quiser voltar ao menu; a pontuação e as moedas da sessão são salvas nesse momento.
 
 ## Menu Royale
 
-- Crie um perfil com apelido em **Perfil neste aparelho**. O perfil não usa senha e fica salvo no navegador deste dispositivo.
+- Crie uma conta local com apelido em **Criar conta neste aparelho** para liberar o jogo. A conta não usa senha e fica salva no navegador deste dispositivo.
 - Escolha um carro, personalize a cor da lataria e das rodas e resgate códigos na garagem.
-- Os efeitos de motor, derrapagem e colisão começam após tocar em **Jogar agora**. Use o botão **Som** durante a partida para ligar ou desligar os efeitos.
+- Os efeitos de motor, derrapagem e colisão começam após tocar em **Jogar agora**. Use o botão **Som** durante a sessão para ligar ou desligar os efeitos.
 - Moedas, carros desbloqueados, recorde e personalizações ficam salvos localmente no navegador. Limpar os dados do navegador pode apagá-los.
