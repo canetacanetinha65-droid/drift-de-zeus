@@ -3,37 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drift no Pátio</title>
-<meta name="claude:search" content="Jogo de drift de carro em 3D visto de cima. O jogador derrapa num pátio de asfalto, soma pontos com combos e desvia de cones em partidas de 60 segundos. Funciona com toque ou teclado.">
+<title>Drift de Zeus — Arena Royale</title>
+<meta name="claude:search" content="Jogo de drift em 3D com mapas Cidade e Favela, seleção de carros, combos e partidas solo de 60 segundos.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
-html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:Bungee,Impact,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+:root{box-sizing:border-box;color-scheme:dark;--gold:#ffd23f;--orange:#ff7b29;--ink:#0b1015;--panel:#111a22ee;--line:#ffffff22}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:system-ui,Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:100%}
-#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font-size:20px;text-shadow:2px 2px #000}
-#combo{position:fixed;top:18%;width:100%;text-align:center;color:#ffc400;font-size:28px;pointer-events:none;text-shadow:3px 3px #000}
-.b{position:fixed;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:3px solid #fff8;background:#0006;color:#fff;font:24px Bungee,sans-serif;touch-action:none}
-#esq{left:16px}#dir{left:104px}#mao{right:16px;width:96px;height:96px;font-size:15px;border-color:#ffc400}
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000b;text-align:center;padding:24px}
-#menu h1{margin:0;font-size:40px;color:#ffc400}
-#menu p{margin:0;font:16px/1.5 system-ui,sans-serif;max-width:32ch}
-#go{font:20px Bungee,sans-serif;background:#ffc400;color:#000;border:0;border-radius:8px;padding:14px 28px}
+#hud{position:fixed;z-index:2;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font:800 17px system-ui,sans-serif;text-shadow:2px 2px #000}
+#hud span{padding:7px 11px;border:1px solid #ffffff3d;border-radius:8px;background:#07111bcc}
+#combo{position:fixed;z-index:2;top:18%;width:100%;text-align:center;color:var(--gold);font:900 30px system-ui,sans-serif;pointer-events:none;text-shadow:3px 3px #000}
+.b{position:fixed;z-index:3;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:2px solid #ffffff9c;background:#07111bbd;color:#fff;font:800 19px system-ui,sans-serif;touch-action:none;backdrop-filter:blur(5px)}
+#esq{left:16px}#dir{left:104px}#mao{right:16px;width:88px;height:88px;font-size:15px;border-color:var(--gold)}#ace{right:16px;bottom:108px;width:76px;height:76px;font-size:14px;border-color:#4ade80}
 .sem-toque .b{display:none}
-#menu{justify-content:safe center;overflow-y:auto;touch-action:pan-y;gap:12px}
-#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(340px,100%)}
-#carros button,#usar,#sair{font:13px Bungee,sans-serif;color:#fff;background:#24262c;border:3px solid #555;border-radius:8px;padding:10px}
-#carros button[aria-pressed=true]{border-color:#ffc400}
-.linha{display:flex;gap:8px;width:min(340px,100%)}
-input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
-#ace{right:16px;width:96px;height:96px;font-size:15px;border-color:#4ade80}
-#mao{right:16px;bottom:108px;width:80px;height:80px}
-#sair{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none}
-#som{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none;text-align:right;font:13px system-ui,sans-serif}
-#som iframe{display:block;border:0;width:200px;height:120px}#som a{color:#ffc400}
-.abas{display:flex;gap:8px}.abas button{font:14px Bungee,sans-serif;background:none;border:0;border-bottom:4px solid #555;color:#fff;padding:8px 18px}
-.abas button[aria-selected=true]{border-color:#ffc400;color:#ffc400}
-.aba{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(340px,100%)}
-[hidden]{display:none!important}#abrir{color:#ffc400;font:14px system-ui,sans-serif}
+#sair{position:fixed;z-index:4;left:16px;top:calc(env(safe-area-inset-top,0px) + 54px);display:none;padding:10px 14px;border:1px solid #ffffff55;border-radius:8px;background:#09121c;color:white;font-weight:800}
+#menu{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 15px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(115deg,#071018f2 0%,#0a111bd9 48%,#151016dc 100%);backdrop-filter:blur(3px)}
+.lobby{width:min(1120px,100%);margin:auto;display:flex;flex-direction:column;gap:18px}
+.lobby-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.09em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);transform:skew(-8deg);color:var(--gold);font:1000 19px system-ui,sans-serif;background:linear-gradient(145deg,#362513,#111820)}.brand-copy{font-size:14px;line-height:1.1}.brand-copy small{display:block;margin-top:4px;color:#aeb9c3;font-size:9px;letter-spacing:.22em}
+.top-status{display:flex;align-items:center;gap:8px}.season{padding:7px 10px;border:1px solid #ffffff27;border-radius:5px;color:#dce5ec;font:800 10px system-ui,sans-serif;letter-spacing:.12em;background:#ffffff09}.season strong{color:var(--gold)}#saldo{padding:7px 11px;border:1px solid #ffd23f66;border-radius:5px;color:var(--gold);font-size:12px;font-weight:900;background:#2e260e88;white-space:nowrap}
+.lobby-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,.75fr);gap:16px;align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#18232bdc,#0a1118e8);box-shadow:0 15px 50px #0005;overflow:hidden}
+.main-panel{padding:clamp(16px,3vw,28px)}
+.hero-kicker{display:flex;align-items:center;gap:8px;color:#e9b84b;font:900 10px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:#ff8c38;box-shadow:0 0 10px #ff8c38}
+#menu h1{margin:10px 0 5px;font:1000 clamp(27px,5vw,48px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 3px 20px #000}#menu h1 span{color:var(--gold)}
+#msg{min-height:23px;margin:0 0 17px;color:#b8c3cc;font:13px/1.5 system-ui,sans-serif}
+.abas{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:15px}.abas button{padding:10px 13px;border:0;border-bottom:2px solid transparent;background:none;color:#91a0ac;font:900 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}.abas button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+.aba{display:flex;flex-direction:column;gap:10px;width:100%}
+#mapas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.map-card{position:relative;display:grid;grid-template-rows:82px auto;min-width:0;overflow:hidden;padding:0;text-align:left;border:1px solid #ffffff2c;border-radius:9px;background:#101820;color:#fff;cursor:pointer;transition:border-color .15s,transform .15s}
+.map-card[aria-pressed=true]{border:2px solid var(--gold);box-shadow:0 0 0 1px #ffd23f33,0 0 22px #ffbd3030}.map-card:active{transform:scale(.985)}
+.map-art{position:relative;display:block;overflow:hidden;background:#263844}.map-art:before,.map-art:after{content:"";position:absolute;inset:0}.cidade-art{background:linear-gradient(160deg,#647e8b 0%,#253642 57%,#17252d 58%,#39454a 100%)}.cidade-art:before{background:repeating-linear-gradient(90deg,transparent 0 11%,#e6bd6c 11.5% 12.4%,transparent 13% 19%),repeating-linear-gradient(0deg,transparent 0 20%,#a9c3ca88 21% 22%,transparent 23% 31%);clip-path:polygon(7% 100%,7% 40%,19% 40%,19% 22%,31% 22%,31% 48%,43% 48%,43% 10%,60% 10%,60% 36%,74% 36%,74% 16%,89% 16%,89% 100%);background-color:#405562;opacity:.85}.cidade-art:after{inset:auto 0 0;height:19px;background:linear-gradient(90deg,#101820 0 39%,#e2be61 40% 46%,#101820 47% 100%)}
+.favela-art{background:linear-gradient(165deg,#8ca6b3 0%,#425b66 55%,#253239 56%,#172026 100%)}.favela-art:before{background:repeating-linear-gradient(90deg,#de8952 0 13px,#283b48 13px 17px,#edc16d 17px 31px,#3b7776 31px 45px);clip-path:polygon(0 92%,0 47%,15% 47%,15% 30%,32% 30%,32% 53%,48% 53%,48% 19%,64% 19%,64% 38%,78% 38%,78% 8%,100% 8%,100% 100%);opacity:.9}.favela-art:after{inset:auto 0 0;height:18px;background:repeating-linear-gradient(90deg,#252b2f 0 34px,#d9bd71 34px 36px)}
+.map-copy{display:flex;flex-direction:column;gap:4px;padding:9px 10px}.map-copy strong{font:950 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}.map-copy small{color:#9eabb5;font:11px/1.35 system-ui,sans-serif}.map-index{position:absolute;top:8px;right:8px;padding:4px 6px;border-radius:4px;background:#071018c9;color:var(--gold);font:900 9px system-ui,sans-serif;letter-spacing:.1em}
+#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#carros button,#usar{min-height:42px;padding:10px;border:1px solid #ffffff2c;border-radius:7px;background:#17212a;color:#eef3f6;font:800 11px system-ui,sans-serif;cursor:pointer}
+#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#302814}
+.linha{display:flex;gap:8px;width:100%}input{flex:1;min-width:0;padding:11px;border:1px solid #ffffff35;border-radius:7px;background:#0b1219;color:#fff;font:15px system-ui,sans-serif;user-select:text;-webkit-user-select:text}#usar{border-color:#ffca3a;color:#ffd23f}
+#go{width:100%;min-height:54px;margin-top:16px;padding:13px 18px;border:0;border-radius:7px;background:linear-gradient(100deg,#ffb72e,#ff7b29);color:#15100a;font:1000 17px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px #ff8b292c;cursor:pointer}#go:active{transform:translateY(1px)}
+.side-panel{display:flex;flex-direction:column;justify-content:space-between;padding:20px;background:linear-gradient(155deg,#17232bcf,#17151bdc)}.side-title{color:#a9b5be;font:900 10px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}.mode-card{margin-top:15px;padding:15px;border:1px solid #ffffff1f;border-radius:8px;background:#070d13a8}.mode-card strong{display:block;font:1000 20px system-ui,sans-serif;text-transform:uppercase}.mode-card small{display:block;margin-top:5px;color:#94a2ae;font:12px system-ui,sans-serif}.rule{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #ffffff17;color:#aeb8c1;font:12px system-ui,sans-serif}.rule b{color:#fff}.rule:last-child{border-bottom:0}.side-foot{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff1a;color:#7e8b96;font:11px/1.5 system-ui,sans-serif}
+[hidden]{display:none!important}
+@media(max-width:720px){#menu{align-items:flex-start;padding-left:12px;padding-right:12px}.lobby{gap:12px}.lobby-top{padding-bottom:10px}.season{display:none}.lobby-grid{grid-template-columns:1fr;gap:10px}.main-panel{padding:16px}.side-panel{padding:13px 15px}.side-panel .rule-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.side-title{margin-bottom:3px}.mode-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:10px 12px}.mode-card small{margin-top:0;text-align:right}.side-foot{margin-top:8px;padding-top:8px}.map-card{grid-template-rows:68px auto}.brand-copy{font-size:12px}}
+@media(max-width:390px){#mapas{gap:7px}.map-copy{padding:8px}.map-copy strong{font-size:11px}.map-copy small{font-size:10px}.abas button{padding:9px 8px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -47,15 +59,48 @@ input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border-radi
 <button id="sair">Lobby</button>
 
 <div id="menu">
-<h1>Drift no Pátio</h1>
-<p id="msg">Segure ACEL, vire e use DRIFT para derrapar. Bater em cone ou muro zera o combo.<br><br>Teclado: W ou ↑ acelera, A/D ou setas viram, espaço drift.<br>Controle: gatilho direito acelera, A/✕ drift.</p>
-<div id="saldo" style="color:#ffc400"></div>
-<div class="abas" role="tablist"><button id="tCarros" role="tab" aria-selected="true">Carros</button><button id="tCod" role="tab" aria-selected="false">Códigos</button></div>
-<div class="aba" id="pCarros"><div id="carros"></div></div>
-<div class="aba" id="pCod" hidden>
-<div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div>
+<div class="lobby">
+  <header class="lobby-top">
+    <div class="brand"><span class="brand-mark">DZ</span><span class="brand-copy">DRIFT DE ZEUS<small>ARENA DE RUA</small></span></div>
+    <div class="top-status"><span class="season"><strong>TEMPORADA 01</strong> · MODO SOLO</span><div id="saldo">Moedas: 0</div></div>
+  </header>
+  <div class="lobby-grid">
+    <section class="panel main-panel">
+      <div class="hero-kicker"><i class="live-dot"></i> LOBBY ROYALE · CORRIDA SOLO</div>
+      <h1>DOMINE A <span>PISTA</span></h1>
+      <p id="msg">Escolha seu mapa e prepare o carro para uma corrida de drift de 60 segundos.</p>
+      <div class="abas" role="tablist" aria-label="Opções do lobby">
+        <button id="tMapas" role="tab" aria-selected="true">Mapas</button>
+        <button id="tCarros" role="tab" aria-selected="false">Garagem</button>
+        <button id="tCod" role="tab" aria-selected="false">Códigos</button>
+      </div>
+      <div class="aba" id="pMapas" role="tabpanel">
+        <div id="mapas">
+          <button class="map-card" id="mapCidade" data-map="cidade" aria-pressed="true"><span class="map-art cidade-art"></span><span class="map-index">ARENA 01</span><span class="map-copy"><strong>Cidade</strong><small>Avenidas largas e quarteirões urbanos.</small></span></button>
+          <button class="map-card" id="mapFavela" data-map="favela" aria-pressed="false"><span class="map-art favela-art"></span><span class="map-index">ARENA 02</span><span class="map-copy"><strong>Favela</strong><small>Vielas estreitas e casas coloridas.</small></span></button>
+        </div>
+      </div>
+      <div class="aba" id="pCarros" role="tabpanel" hidden><div id="carros"></div></div>
+      <div class="aba" id="pCod" role="tabpanel" hidden>
+        <div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div>
+      </div>
+      <button id="go">Jogar agora</button>
+    </section>
+    <aside class="panel side-panel">
+      <div>
+        <div class="side-title">Configuração da partida</div>
+        <div class="mode-card"><strong>Modo Solo</strong><small>Drift · 60 segundos</small></div>
+        <div class="rule-wrap">
+          <div class="rule"><span>Objetivo</span><b>Fazer pontos</b></div>
+          <div class="rule"><span>Combo máximo</span><b>x5</b></div>
+          <div class="rule"><span>Recorde local</span><b id="recordeLobby">0</b></div>
+          <div class="rule"><span>Arena</span><b id="mapaLobby">Cidade</b></div>
+        </div>
+      </div>
+      <div class="side-foot">DICA: acelere, vire e segure DRIFT para manter o combo. Evite cones e construções.</div>
+    </aside>
+  </div>
 </div>
-<button id="go">Jogar</button>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -64,14 +109,73 @@ const M=1600,T=THREE;
 const rd=new T.WebGLRenderer({canvas:cv,antialias:true});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));rd.shadowMap.enabled=true;
 const cena=new T.Scene();cena.background=new T.Color(0x17181c);
 const cam=new T.PerspectiveCamera(45,1,10,4000);
-cena.add(new T.HemisphereLight(0xffffff,0x334455,.75));
-const sol=new T.DirectionalLight(0xffffff,.65);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);
+cena.add(new T.HemisphereLight(0xffffff,0x334455,.82));
+const sol=new T.DirectionalLight(0xffffff,.72);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);
 Object.assign(sol.shadow.camera,{left:-500,right:500,top:500,bottom:-500,far:2000});cena.add(sol,sol.target);
 const mat=c=>new T.MeshLambertMaterial({color:c});
-function caixa(w,h,d,c,x,y,z,pai=cena){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;pai.add(m);return m}
-caixa(M,10,M,0x3a3d45,M/2,-5,M/2).castShadow=false;
-for(let i=200;i<M;i+=200){caixa(3,1,M,0x50535c,i,0,M/2);caixa(M,1,3,0x50535c,M/2,0,i)}
-for(let i=0;i<M;i+=80){const c=(i/80)%2?0xe5322d:0xffffff;for(const p of[0,M]){caixa(80,24,16,c,i+40,12,p);caixa(16,24,80,c,p,12,i+40)}}
+function caixa(w,h,d,c,x,y,z,pai=cena){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;pai.add(m);return m}
+const arenaBase=new T.Group();cena.add(arenaBase);
+caixa(M,10,M,0x30343a,M/2,-5,M/2,arenaBase).castShadow=false;
+for(let i=200;i<M;i+=200){
+  caixa(82,.4,M,0x252a30,i,.15,M/2,arenaBase);
+  caixa(M,.4,82,0x252a30,M/2,.16,i,arenaBase);
+  for(let j=55;j<M;j+=115){
+    caixa(3,.5,29,0xe6c56d,i,.42,j,arenaBase);
+    caixa(29,.5,3,0xe6c56d,j,.43,i,arenaBase);
+  }
+}
+for(let i=0;i<M;i+=80){const c=(i/80)%2?0xe5322d:0xffffff;for(const p of[0,M]){caixa(80,24,16,c,i+40,12,p,arenaBase);caixa(16,24,80,c,p,12,i+40,arenaBase)}}
+const mapGroups={cidade:new T.Group(),favela:new T.Group()};
+cena.add(mapGroups.cidade,mapGroups.favela);
+const obstaculos={cidade:[],favela:[]};
+function boxesInstanciados(parent,records,cast=false){
+  if(!records.length)return;
+  const mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshLambertMaterial({color:0xffffff}),records.length);
+  const o=new T.Object3D();
+  records.forEach((r,i)=>{o.position.set(r.x,r.y,r.z);o.scale.set(r.w,r.h,r.d);o.rotation.y=r.rot||0;o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new T.Color(r.color));});
+  mesh.count=records.length;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.castShadow=cast;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+}
+function randomico(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function montaCidade(){
+  const rnd=randomico(7421),lotes=[],corpos=[],tetos=[],janelas=[];
+  for(let x=100;x<M;x+=200)for(let z=100;z<M;z+=200){
+    const px=x+(rnd()-.5)*24,pz=z+(rnd()-.5)*24,w=69+rnd()*35,d=66+rnd()*35,h=52+rnd()*100;
+    lotes.push({x,y:.55,z,w:145,h:1.1,d:145,color:rnd()>.5?0x545b60:0x62615c});
+    const paleta=[0x50636c,0x667078,0x817d70,0x465960,0x77766e];
+    corpos.push({x:px,y:h/2+1,z:pz,w,h,d,color:paleta[Math.floor(rnd()*paleta.length)]});
+    tetos.push({x:px,y:h+2,z:pz,w:w+5,h:4,d:d+5,color:0x303840});
+    const ncol=Math.max(2,Math.floor(w/21)),nfloor=Math.max(2,Math.floor(h/22));
+    for(let row=0;row<nfloor;row++)for(let col=0;col<ncol;col++){
+      const wx=px-w/2+12+col*((w-20)/ncol),wy=14+row*((h-20)/nfloor);
+      janelas.push({x:wx,y:wy,z:pz-d/2-.8,w:8,h:6,d:1.6,color:rnd()>.24?0xd4b771:0x34444c});
+    }
+    obstaculos.cidade.push({x:px,z:pz,w:w+9,d:d+9});
+  }
+  boxesInstanciados(mapGroups.cidade,lotes);
+  boxesInstanciados(mapGroups.cidade,corpos,true);
+  boxesInstanciados(mapGroups.cidade,tetos);
+  boxesInstanciados(mapGroups.cidade,janelas);
+}
+function montaFavela(){
+  const rnd=randomico(19023),lotes=[],casas=[],telhados=[],janelas=[];
+  const paleta=[0xd97d52,0x4b93a2,0xe2b94e,0x79a36f,0xc66f87,0x8d78b2,0xe0d1ad,0x507ca0];
+  for(let x=100;x<M;x+=200)for(let z=100;z<M;z+=200){
+    lotes.push({x,y:.42,z,w:116,h:.8,d:116,color:rnd()>.5?0x665b4e:0x726351});
+    for(const [ox,oz] of [[-28,-27],[28,-27],[-28,28],[28,28]]){
+      const px=x+ox+(rnd()-.5)*7,pz=z+oz+(rnd()-.5)*7,w=35+rnd()*9,d=34+rnd()*9,h=20+rnd()*25,c=paleta[Math.floor(rnd()*paleta.length)];
+      casas.push({x:px,y:h/2+1,z:pz,w,h,d,color:c});
+      telhados.push({x:px,y:h+2,z:pz,w:w+4,h:4,d:d+4,color:rnd()>.35?0x42464a:0x7a4436,rot:(rnd()-.5)*.1});
+      janelas.push({x:px-w/2+9,y:8+rnd()*5,z:pz-d/2-.9,w:7,h:7,d:1.8,color:rnd()>.4?0xffdf86:0x38414a});
+      obstaculos.favela.push({x:px,z:pz,w:w+8,d:d+8});
+    }
+  }
+  boxesInstanciados(mapGroups.favela,lotes);
+  boxesInstanciados(mapGroups.favela,casas,true);
+  boxesInstanciados(mapGroups.favela,telhados);
+  boxesInstanciados(mapGroups.favela,janelas);
+}
+montaCidade();montaFavela();
+let mapaAtual='cidade';mapGroups.favela.visible=false;
 const carro=new T.Group();cena.add(carro);
 caixa(42,9,22,0xffc400,0,10,0,carro);caixa(19,9,19,0x1b2a3a,-4,19,0,carro);caixa(15,2,17,0xffc400,-5,24,0,carro);
 caixa(4,3,22,0x222222,-20,19,0,carro);
@@ -105,9 +209,10 @@ Object.assign(antes,agora)}
 for(const id of['esq','dir','mao','ace']){const b=$(id);
 b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k[id]=1};
 b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>k[id]=0}
+function livre(x,z,raio=18){return x>30&&z>30&&x<M-30&&z<M-30&&!obstaculos[mapaAtual].some(o=>Math.abs(x-o.x)<o.w/2+raio&&Math.abs(z-o.z)<o.d/2+raio)}
 function reset(){
 car={x:M/2,y:M/2,a:-Math.PI/2,vx:0,vy:0};
-cones=[];while(cones.length<28){const x=100+Math.random()*(M-200),y=100+Math.random()*(M-200);if(Math.hypot(x-M/2,y-M/2)>220)cones.push({x,y})}
+cones=[];let tentativas=0;while(cones.length<28&&tentativas++<1800){const x=60+Math.random()*(M-120),y=60+Math.random()*(M-120);if(Math.hypot(x-M/2,y-M/2)>220&&livre(x,y,20))cones.push({x,y})}
 pts=combo=parado=0;mult=1;tempo=60;nm=0;marcas.count=0}
 function perde(){combo=0;mult=1;parado=0}
 function passo(dt){
@@ -122,6 +227,7 @@ fx=Math.cos(car.a);fy=Math.sin(car.a);
 car.x+=car.vx*dt;car.y+=car.vy*dt;
 for(const e of['x','y']){if(car[e]<20||car[e]>M-20){car[e]=Math.max(20,Math.min(M-20,car[e]));car['v'+e]*=-.4;perde()}}
 for(const c of cones){const dx=c.x-car.x,dy=c.y-car.y;if(Math.hypot(dx,dy)<24){c.x+=dx*2;c.y+=dy*2;car.vx*=.6;car.vy*=.6;perde()}}
+for(const o of obstaculos[mapaAtual]){const dx=car.x-o.x,dy=car.y-o.z,px=o.w/2+17-Math.abs(dx),py=o.d/2+17-Math.abs(dy);if(px>0&&py>0){if(px<py){car.x=o.x+Math.sign(dx||1)*(o.w/2+18);car.vx*=-.28;car.vy*=.72}else{car.y=o.z+Math.sign(dy||1)*(o.d/2+18);car.vy*=-.28;car.vx*=.72}perde()}}
 const vel=Math.hypot(car.vx,car.vy),ang=Math.abs(Math.atan2(-car.vx*fy+car.vy*fx,car.vx*fx+car.vy*fy));
 if(vel>110&&ang>.28&&ang<2){
 combo+=vel*ang*dt*.4;mult=Math.min(5,1+Math.floor(combo/250));parado=0;
@@ -148,7 +254,7 @@ const dt=Math.min(.033,(t-ultimo)/1000);ultimo=t;
 controle();
 if(rodando)passo(dt);
 desenha();
-$('pts').textContent=pts+' pts';$('tempo').textContent=Math.ceil(tempo)+'s';
+$('pts').textContent=pts+' pts · '+(mapaAtual==='cidade'?'CIDADE':'FAVELA');$('tempo').textContent=Math.ceil(tempo)+'s';
 $('combo').textContent=rodando&&combo>10?Math.round(combo)+' x'+mult:'';
 requestAnimationFrame(laco)}
 const CARROS=[
@@ -172,8 +278,20 @@ b.onclick=()=>{if(!tem){const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg
 save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}))}
 $('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar';$('menu').style.display='flex'};
 escolhe(C);
-function aba(cod){$('pCod').hidden=!cod;$('pCarros').hidden=cod;$('tCod').setAttribute('aria-selected',cod);$('tCarros').setAttribute('aria-selected',!cod)}
-$('tCarros').onclick=()=>aba(false);$('tCod').onclick=()=>aba(true);
+function aba(nome){
+  const mapas=nome==='mapas',carros=nome==='carros',cod=nome==='cod';
+  $('pMapas').hidden=!mapas;$('pCarros').hidden=!carros;$('pCod').hidden=!cod;
+  $('tMapas').setAttribute('aria-selected',mapas);$('tCarros').setAttribute('aria-selected',carros);$('tCod').setAttribute('aria-selected',cod);
+}
+$('tMapas').onclick=()=>aba('mapas');$('tCarros').onclick=()=>aba('carros');$('tCod').onclick=()=>aba('cod');
+function selecionaMapa(id){
+  mapaAtual=id;mapGroups.cidade.visible=id==='cidade';mapGroups.favela.visible=id==='favela';
+  $('mapCidade').setAttribute('aria-pressed',id==='cidade');$('mapFavela').setAttribute('aria-pressed',id==='favela');
+  $('mapaLobby').textContent=id==='cidade'?'Cidade':'Favela';
+  $('msg').textContent=(id==='cidade'?'Avenidas largas, prédios e quarteirões urbanos.':'Vielas estreitas e casas coloridas. Escolha suas linhas de drift.');
+  reset();
+}
+$('mapCidade').onclick=()=>selecionaMapa('cidade');$('mapFavela').onclick=()=>selecionaMapa('favela');
 $('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z]/gi,'').toUpperCase();
 if(c!=='PAREDAO'&&c!=='GRANA'){$('msg').textContent='Código inválido.';return}
 if(save.usados.includes(c)){$('msg').textContent='Você já usou esse código.';return}
@@ -182,7 +300,10 @@ if(c==='GRANA'){save.moedas+=500;$('msg').textContent='Ganhou 500 moedas!'}
 else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').textContent='Paredão liberado!';escolhe(CARROS[3])}
 $('cod').value='';grava()};
 $('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
-$('go').onclick=()=>{document.activeElement.blur();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true};
+$('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar agora';$('menu').style.display='flex';$('recordeLobby').textContent=rec};
+$('go').onclick=()=>{document.activeElement.blur();$('sair').style.display='block';$('recordeLobby').textContent=rec;reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true};
+$('recordeLobby').textContent=rec;
+selecionaMapa('cidade');
 reset();requestAnimationFrame(laco);
 </script>
 </body>
