@@ -13,11 +13,11 @@ Abra `index.html` em um navegador moderno com suporte a WebGL e conexão à inte
 - **Espaço** ou **Shift**: derrapar
 - **Celular/tablet**: use os controles na tela
 
-O modo é livre e não tem cronômetro nem encerramento automático. Use **Menu Royale** quando quiser voltar ao menu; a pontuação e as moedas da sessão são salvas nesse momento.
+O modo **Drift livre** não tem cronômetro nem encerramento automático. Também há o modo **Corrida**, com três voltas contra dois rivais. Use **Menu Royale** para voltar ao menu; pontuação e moedas são salvas ao sair.
 
 ## Menu Royale
 
-- Crie uma conta local com apelido em **Criar conta neste aparelho** para liberar o jogo. A conta não usa senha e fica salva no navegador deste dispositivo.
+- Você pode jogar como visitante. Se quiser, salve um nome opcional; ele fica apenas neste navegador.
 - Escolha um carro, personalize a cor da lataria e das rodas e resgate códigos na garagem.
 - Os efeitos de motor, derrapagem e colisão começam após tocar em **Jogar agora**. Use o botão **Som** durante a sessão para ligar ou desligar os efeitos.
 - Moedas, carros desbloqueados, recorde e personalizações ficam salvos localmente no navegador. Limpar os dados do navegador pode apagá-los.

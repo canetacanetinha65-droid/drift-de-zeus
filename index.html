@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drift de Zeus — Menu Royale</title>
-<meta name="claude:search" content="Jogo de drift de carro em 3D no pátio, em sessão livre sem limite de tempo. O jogador soma pontos com combos, desvia de cones, personaliza o carro e cria uma conta local. Funciona com toque ou teclado.">
+<meta name="claude:search" content="Jogo de drift no pátio com nome opcional, modo livre infinito e corridas de três voltas contra rivais. Personalize o carro, faça combos e desvie dos cones. Funciona com toque ou teclado.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;--gold:#ffc400;--orange:#ff8a22;--line:#ffffff25}
@@ -23,7 +23,7 @@ canvas{display:block;width:100%;height:100%}
 .royale-shell{width:min(620px,100%);margin:auto;padding:clamp(14px,3vw,22px);border:1px solid #ffffff31;border-radius:15px;background:linear-gradient(150deg,#17212bf0,#080e15f2);box-shadow:0 18px 65px #0009,0 0 38px #ff9a1620}
 .royale-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;color:white;font:950 12px/1.15 system-ui,sans-serif;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--gold);transform:skew(-8deg);background:linear-gradient(145deg,#392911,#10161c);color:var(--gold);font:1000 17px system-ui,sans-serif}.brand small{display:block;margin-top:4px;color:#a1adb7;font-size:9px;letter-spacing:.19em}.status{display:flex;align-items:flex-end;flex-direction:column;gap:4px}.status-chip{padding:6px 8px;border:1px solid #ffd23f57;border-radius:6px;background:#34240d80;color:#ffe19a;font:900 9px system-ui,sans-serif;letter-spacing:.1em;white-space:nowrap}#saldo{color:var(--gold);font:900 11px system-ui,sans-serif}
 .hero{padding:13px 0 8px}.hero-kicker{color:#ffbc43;font:900 9px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}#menu h1{margin:7px 0 4px;color:#fff;font:1000 clamp(30px,7vw,43px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}#msg{min-height:19px;margin:0;color:#b4c0ca;font:12px/1.45 system-ui,sans-serif}
-.abas{display:flex;margin:9px 0 10px;border-bottom:1px solid var(--line)}.abas button{padding:8px 11px;border:0;border-bottom:2px solid var(--gold);background:none;color:var(--gold);font:900 9px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.abas{display:flex;margin:9px 0 10px;border-bottom:1px solid var(--line)}.abas button{padding:8px 11px;border:0;border-bottom:2px solid var(--gold);background:none;color:var(--gold);font:900 9px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.mode-options button{min-height:38px;padding:8px 6px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#c4ced6;font:800 10px system-ui,sans-serif}.mode-options button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}.mode-card .profile-note{display:block;grid-column:auto;margin-top:5px}
 .aba{display:flex;flex-direction:column;gap:9px;width:100%}.profile-card{display:grid;grid-template-columns:37px minmax(0,1fr);gap:5px 9px;align-items:center;padding:9px 10px;border:1px solid #ffffff20;border-radius:9px;background:#050a10a6}.profile-icon{grid-row:1/4;display:grid;place-items:center;width:35px;height:35px;border-radius:8px;background:linear-gradient(145deg,#ffd23f,#ff8427);color:#14100a;font:1000 15px system-ui,sans-serif}.profile-label,.section-title{color:#a5b1ba;font:900 9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}.profile-line{display:flex;gap:6px;grid-column:2}.profile-line input{min-width:0;flex:1;padding:7px 8px;border:1px solid #ffffff2c;border-radius:6px;background:#0b1118;color:#fff;font:13px system-ui,sans-serif;user-select:text;-webkit-user-select:text}.profile-line button{padding:7px 9px;border:1px solid #ffd23f77;border-radius:6px;background:#29210e;color:#ffd23f;font:800 10px system-ui,sans-serif}.profile-note{grid-column:2;color:#74818c;font:9px system-ui,sans-serif}.section-title{margin:1px 0 6px}
 #carros{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#carros button,#usar{min-height:34px;padding:7px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#fff;font:800 10px system-ui,sans-serif}#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
 .options{display:flex;flex-wrap:wrap;gap:6px}.paint-option{width:27px;height:27px;border:2px solid #ffffff4a;border-radius:50%;padding:0}.paint-option[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}.wheel-option{padding:6px 8px;border:1px solid #ffffff29;border-radius:6px;background:#111a22;color:#bdc7d0;font:800 9px system-ui,sans-serif}.wheel-option[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.custom-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.custom-row .section-title{margin:0}
@@ -48,17 +48,18 @@ canvas{display:block;width:100%;height:100%}
   <div class="royale-shell">
     <header class="royale-head">
       <div class="brand"><span class="brand-mark">DZ</span><span>DRIFT DE ZEUS<small>ARENA DO PÁTIO</small></span></div>
-      <div class="status"><span class="status-chip">MODO LIVRE · SOLO</span><span id="perfilBadge">Conta não criada</span><div id="saldo">Moedas: 0</div></div>
+      <div class="status"><span class="status-chip">MODO LIVRE · SOLO</span><span id="perfilBadge">Visitante</span><div id="saldo">Moedas: 0</div></div>
     </header>
-    <section class="hero"><div class="hero-kicker">Sessão livre · drift sem limite</div><h1>DRIFT <span>ROYALE</span></h1><p id="msg">Crie sua conta local para liberar o jogo e personalizar seu carro.</p></section>
+    <section class="hero"><div class="hero-kicker">Menu Royale · escolha seu modo</div><h1>DRIFT <span>ROYALE</span></h1><p id="msg">Escolha entre drift livre e corrida. Nome é opcional.</p></section>
     <div class="abas" role="tablist" aria-label="Menu principal"><button id="tabRoyale" role="tab" aria-selected="true">Menu Royale</button></div>
     <div class="aba" id="pRoyale" role="tabpanel">
-      <section class="profile-card"><span class="profile-icon">DZ</span><label class="profile-label" for="nomePerfil">Criar conta neste aparelho</label><div class="profile-line"><input id="nomePerfil" maxlength="18" placeholder="Escolha um apelido" autocomplete="nickname"><button id="salvarPerfil">Criar conta</button></div><small class="profile-note" id="perfilNota">Escolha um apelido e crie sua conta local para jogar. Sem senha.</small></section>
+      <section class="mode-card"><div class="section-title">Modo de jogo</div><div class="mode-options"><button type="button" id="modoLivre" aria-pressed="true">Drift livre · ∞</button><button type="button" id="modoCorrida" aria-pressed="false">Corrida · 3 voltas</button></div><small class="profile-note" id="modoNota">Drifte no Pátio sem limite de tempo.</small></section>
+      <section class="profile-card"><span class="profile-icon">DZ</span><label class="profile-label" for="nomePerfil">Seu nome (opcional)</label><div class="profile-line"><input id="nomePerfil" maxlength="18" placeholder="Pode deixar em branco" autocomplete="nickname"><button id="salvarPerfil">Salvar nome</button></div><small class="profile-note" id="perfilNota">Você pode jogar como visitante. Se salvar um nome, ele fica só neste aparelho.</small></section>
       <section><div class="section-title">Garagem · escolha seu carro</div><div id="carros"></div></section>
       <section><div class="custom-row"><div class="section-title">Personalize a lataria</div></div><div id="cores" class="options" aria-label="Cores da lataria"></div></section>
       <section><div class="section-title">Estilo das rodas</div><div id="coresRodas" class="options" aria-label="Cores das rodas"></div></section>
       <section><div class="section-title">Resgatar código</div><div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div></section>
-      <div class="match-info"><span>MAPA <strong>Pátio</strong></span><span>MODO <strong>Livre</strong></span><span>TEMPO <strong>∞</strong></span></div>
+      <div class="match-info"><span>MAPA <strong>Pátio</strong></span><span>MODO <strong id="modoResumo">Livre</strong></span><span id="tempoInfo">TEMPO <strong id="tempoResumo">∞</strong></span></div>
     </div>
     <button id="go">Jogar agora</button>
   </div>
@@ -76,6 +77,9 @@ Object.assign(sol.shadow.camera,{left:-500,right:500,top:500,bottom:-500,far:200
 const mat=c=>new T.MeshLambertMaterial({color:c});
 function caixa(w,h,d,c,x,y,z,pai=cena){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;pai.add(m);return m}
 caixa(M,10,M,0x3a3d45,M/2,-5,M/2).castShadow=false;
+const pistaCorrida=new T.Group();cena.add(pistaCorrida);
+function marcaOval(rx,ry,n,cor,tam){for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=800+rx*Math.cos(a),z=800+ry*Math.sin(a),m=caixa(tam,.8,5,cor,x,.7,z,pistaCorrida);m.rotation.y=-Math.atan2(ry*Math.cos(a),-rx*Math.sin(a));m.castShadow=m.receiveShadow=false}}
+marcaOval(440,352,64,0xffc400,20);marcaOval(340,272,64,0xffc400,20);marcaOval(390,312,40,0xe8e8e8,10);caixa(110,.8,8,0xffffff,800,.8,488,pistaCorrida);pistaCorrida.visible=false;
 for(let i=200;i<M;i+=200){caixa(3,1,M,0x50535c,i,0,M/2);caixa(M,1,3,0x50535c,M/2,0,i)}
 for(let i=0;i<M;i+=80){const c=(i/80)%2?0xe5322d:0xffffff;for(const p of[0,M]){caixa(80,24,16,c,i+40,12,p);caixa(16,24,80,c,p,12,i+40)}}
 const carro=new T.Group();cena.add(carro);
@@ -84,11 +88,15 @@ caixa(4,3,22,0x222222,-20,19,0,carro);
 for(const z of[-7,7]){caixa(2,4,5,0xffffff,21,11,z,carro);caixa(2,4,5,0xe5322d,-21,11,z,carro)}
 const roda=new T.CylinderGeometry(6,6,6,14);roda.rotateX(Math.PI/2);
 const rodas=[];for(const x of[13,-13])for(const z of[-12,12]){const r=new T.Mesh(roda,mat(0x0a0a0a));r.position.set(x,6,z);r.castShadow=true;carro.add(r);rodas.push(r)}
+function criaRival(cor){const g=new T.Group();caixa(42,9,22,cor,0,10,0,g);caixa(19,9,19,0x1b2a3a,-4,19,0,g);for(const x of[13,-13])for(const z of[-12,12]){const r=new T.Mesh(roda,mat(0x111111));r.position.set(x,6,z);g.add(r)}cena.add(g);g.visible=false;return g}
+const rivais=[{mesh:criaRival(0xe5322d),vel:142,phi:0,progresso:0},{mesh:criaRival(0x2f80ed),vel:158,phi:0,progresso:0}];
 const cg=new T.ConeGeometry(10,26,14),meshCones=[];
 for(let i=0;i<28;i++){const m=new T.Mesh(cg,mat(0xff6a00));m.castShadow=true;cena.add(m);meshCones.push(m)}
 const NM=1500,mg=new T.BoxGeometry(8,.6,6),marcas=new T.InstancedMesh(mg,mat(0x17181c),NM),aux=new T.Object3D();marcas.frustumCulled=false;cena.add(marcas);let nm=0;
 function marca(x,z,a){aux.position.set(x,.8,z);aux.rotation.y=-a;aux.updateMatrix();marcas.setMatrixAt(nm++%NM,aux.matrix);marcas.count=Math.min(nm,NM);marcas.instanceMatrix.needsUpdate=true}
 let W,H,car,cones,pts,combo,mult,rodando=false,ultimo=0,parado=0,rec=0;
+let modoJogo='livre',volta=0,checkpoint=0,tempoCorrida=0,posicaoCorrida=1,resultadoCorrida='';
+const checkpointsCorrida=[{x:1190,z:800},{x:800,z:1110},{x:410,z:800},{x:800,z:490}];
 try{rec=+localStorage.getItem('rec')||0}catch(e){}
 function tam(){W=innerWidth;H=cv.clientHeight;rd.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
 addEventListener('resize',tam);tam();
@@ -128,10 +136,12 @@ Object.assign(antes,agora)}
 for(const id of['esq','dir','mao','ace']){const b=$(id);
 b.onpointerdown=e=>{e.preventDefault();k[id]=1;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(err){}};
 const solta=()=>{k[id]=0;b.classList.remove('pressed')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=solta;b.addEventListener('contextmenu',e=>e.preventDefault())}
+function posicionaRival(r){const rx=390,ry=312,a=r.phi;r.mesh.position.set(800+rx*Math.cos(a),0,800+ry*Math.sin(a));r.mesh.rotation.y=-Math.atan2(ry*Math.cos(a),-rx*Math.sin(a))}
 function reset(){
-car={x:M/2,y:M/2,a:-Math.PI/2,vx:0,vy:0};
-cones=[];while(cones.length<28){const x=100+Math.random()*(M-200),y=100+Math.random()*(M-200);if(Math.hypot(x-M/2,y-M/2)>220)cones.push({x,y})}
+if(modoJogo==='corrida'){car={x:800,y:490,a:0,vx:0,vy:0};volta=0;checkpoint=0;tempoCorrida=0;posicaoCorrida=1;resultadoCorrida='';pistaCorrida.visible=true;for(let i=0;i<rivais.length;i++){const r=rivais[i];r.phi=-Math.PI/2-.22*(i+1);r.progresso=0;r.mesh.visible=true;posicionaRival(r)}}else{car={x:M/2,y:M/2,a:-Math.PI/2,vx:0,vy:0};pistaCorrida.visible=false;for(const r of rivais)r.mesh.visible=false}
+cones=[];while(cones.length<28){const x=100+Math.random()*(M-200),y=100+Math.random()*(M-200);if(Math.hypot(x-car.x,y-car.y)>220)cones.push({x,y})}
 pts=combo=parado=0;mult=1;nm=0;marcas.count=0}
+function atualizarCorrida(dt){if(modoJogo!=='corrida'||!rodando)return;tempoCorrida+=dt;for(const r of rivais){const a=r.phi,raio=Math.hypot(390*Math.sin(a),312*Math.cos(a));r.phi+=r.vel*dt/raio;r.progresso=Math.max(0,(r.phi+Math.PI/2)/(Math.PI/2));posicionaRival(r)}const cp=checkpointsCorrida[checkpoint];if(Math.hypot(car.x-cp.x,car.y-cp.z)<118){checkpoint++;if(checkpoint===4){checkpoint=0;volta++;if(volta>=3){resultadoCorrida='vitoria';fim();return}}}const progresso=volta*4+checkpoint;posicaoCorrida=1+rivais.filter(r=>r.progresso>progresso).length;if(rivais.some(r=>r.progresso>=12)){resultadoCorrida='derrota';fim()}}
 function perde(){combo=0;mult=1;parado=0}
 function passo(dt){
 const vira=(k.dir?1:0)-(k.esq?1:0);
@@ -151,12 +161,12 @@ if(vel>110&&ang>.28&&ang<2){
 combo+=vel*ang*dt*.4;mult=Math.min(5,1+Math.floor(combo/250));parado=0;
 for(const s of[-11,11])marca(car.x-fx*13-fy*s,car.y-fy*13+fx*s,car.a);
 }else if(combo){parado+=dt;if(parado>.8){pts+=Math.round(combo*mult);perde()}}
-}
+if(modoJogo==='corrida')atualizarCorrida(dt)}
 function fim(){
 rodando=false;fimEm=performance.now();pts+=Math.round(combo*mult);combo=0;
 const novo=pts>rec;if(novo){rec=pts;try{localStorage.setItem('rec',rec)}catch(e){}}
 const ganho=Math.floor(pts/20);save.moedas+=ganho;grava();
-$('msg').textContent=(novo?'Novo recorde! ':'')+'Sessão livre encerrada: '+pts+' pontos, '+ganho+' moedas ganhas. Recorde: '+rec+'.';
+const resumo=modoJogo==='corrida'?(resultadoCorrida==='vitoria'?'Vitória! Você completou 3 voltas em '+tempoCorrida.toFixed(1)+' s.':resultadoCorrida==='derrota'?'Os rivais completaram as 3 voltas primeiro.':'Corrida interrompida na volta '+Math.min(volta+1,3)+'.'):'Sessão livre encerrada.';$('msg').textContent=(novo?'Novo recorde! ':'')+resumo+' Pontos: '+pts+' · moedas ganhas: '+ganho+' · recorde: '+rec+'.';
 silenciarAudio();$('go').textContent='Voltar ao Pátio';$('menu').style.display='flex'}
 function desenha(){
 carro.position.set(car.x,0,car.y);carro.rotation.y=-car.a;
@@ -171,7 +181,7 @@ const dt=Math.min(.033,(t-ultimo)/1000);ultimo=t;
 controle();
 if(rodando)passo(dt);
 desenha();
-$('pts').textContent=pts+' pts';$('tempo').textContent='∞';
+if(modoJogo==='corrida'){$('pts').textContent='POS '+posicaoCorrida+'/'+(rivais.length+1);$('tempo').textContent='VOLTA '+Math.min(volta+1,3)+'/3'}else{$('pts').textContent=pts+' pts';$('tempo').textContent='∞'}
 $('combo').textContent=rodando&&combo>10?Math.round(combo)+' x'+mult:'';
 requestAnimationFrame(laco)}
 const CARROS=[
@@ -182,7 +192,7 @@ const CARROS=[
 let C=CARROS[0],save={moedas:0,carros:['Canário'],usados:[],perfil:null,personalizacoes:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem('garagem')))}catch(e){}
 if(!Array.isArray(save.carros))save.carros=['Canário'];if(!Array.isArray(save.usados))save.usados=[];if(!save.personalizacoes||typeof save.personalizacoes!=='object')save.personalizacoes={};
-if(!save.perfil||typeof save.perfil!=='object')save.perfil={nome:'Piloto',id:'DZ-'+Math.random().toString(36).slice(2,7).toUpperCase()};if(!save.perfil.nome)save.perfil.nome='Piloto';if(!save.perfil.id)save.perfil.id='DZ-'+Math.random().toString(36).slice(2,7).toUpperCase();if(typeof save.perfil.criada!=='boolean')save.perfil.criada=save.perfil.nome!=='Piloto';
+if(!save.perfil||typeof save.perfil!=='object')save.perfil={nome:'',id:'DZ-'+Math.random().toString(36).slice(2,7).toUpperCase()};if(save.perfil.nome==='Piloto'&&save.perfil.criada!==true)save.perfil.nome='';if(!save.perfil.id)save.perfil.id='DZ-'+Math.random().toString(36).slice(2,7).toUpperCase();delete save.perfil.criada;
 try{localStorage.setItem('garagem',JSON.stringify(save))}catch(e){}
 const PRECO={Foguete:200,'Sabão':350,'Paredão':800};
 function grava(){try{localStorage.setItem('garagem',JSON.stringify(save))}catch(e){}lista()}
@@ -195,7 +205,7 @@ const CORES_RODA=[{nome:'Preta',cor:0x111111},{nome:'Prata',cor:0xb8c1c8},{nome:
 function confCarro(){if(!save.personalizacoes[C.nome])save.personalizacoes[C.nome]={cor:C.cor,roda:0x111111};return save.personalizacoes[C.nome]}
 function aplicaPersonalizacao(){const x=confCarro();for(const m of pintura)m.material.color.setHex(x.cor??C.cor);for(const r of rodas)r.material.color.setHex(x.roda??0x111111)}
 function renderCustom(){if(!$('cores'))return;const x=confCarro();$('cores').replaceChildren(...CORES_CARRO.map(o=>{const b=document.createElement('button');b.type='button';b.className='paint-option';b.title=o.nome;b.setAttribute('aria-label','Pintura '+o.nome);b.setAttribute('aria-pressed',(x.cor??C.cor)===o.cor);b.style.background='#'+o.cor.toString(16).padStart(6,'0');b.onclick=()=>{confCarro().cor=o.cor;aplicaPersonalizacao();grava()};return b}));$('coresRodas').replaceChildren(...CORES_RODA.map(o=>{const b=document.createElement('button');b.type='button';b.className='wheel-option';b.textContent=o.nome;b.setAttribute('aria-pressed',(x.roda??0x111111)===o.cor);b.onclick=()=>{confCarro().roda=o.cor;aplicaPersonalizacao();grava()};return b}))}
-function renderPerfil(){$('nomePerfil').value=save.perfil.criada?save.perfil.nome:'';$('perfilBadge').textContent=save.perfil.criada?save.perfil.nome:'Conta não criada';$('salvarPerfil').textContent=save.perfil.criada?'Salvar apelido':'Criar conta';$('perfilNota').textContent=save.perfil.criada?'Conta local · '+save.perfil.id+' · salva neste aparelho, sem senha.':'Escolha um apelido e crie sua conta local para liberar o jogo. Sem senha.'}
+function renderPerfil(){$('nomePerfil').value=save.perfil.nome||'';$('perfilBadge').textContent=save.perfil.nome||'Visitante';$('salvarPerfil').textContent='Salvar nome';$('perfilNota').textContent='Nome opcional · fica salvo só neste aparelho.'}
 function escolhe(c){C=c;paredao.visible=!!c.som;aplicaPersonalizacao();lista()}
 function lista(){$('saldo').textContent='Moedas: '+save.moedas;
 $('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('button'),tem=save.carros.includes(c.nome);
@@ -213,14 +223,15 @@ else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').
 $('cod').value='';grava()};
 $('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
 
-$('salvarPerfil').onclick=()=>{const nome=$('nomePerfil').value.trim().slice(0,18);if(!nome){$('msg').textContent='Digite um apelido para sua conta.';return}const criada=save.perfil.criada;save.perfil.nome=nome;save.perfil.criada=true;$('nomePerfil').value=nome;grava();$('msg').textContent=criada?'Apelido da conta atualizado.':'Conta local criada! Agora você pode jogar.'};
+$('salvarPerfil').onclick=()=>{const nome=$('nomePerfil').value.trim().slice(0,18);save.perfil.nome=nome;grava();$('msg').textContent=nome?'Nome salvo neste aparelho.':'Você está jogando como visitante.'};
 $('nomePerfil').onkeydown=e=>{if(e.key==='Enter')$('salvarPerfil').click()};
-$('tabRoyale').onclick=()=>{$('pRoyale').hidden=false;$('tabRoyale').setAttribute('aria-selected','true')};
+function selecionarModo(m){modoJogo=m;const corrida=m==='corrida';$('modoLivre').setAttribute('aria-pressed',String(!corrida));$('modoCorrida').setAttribute('aria-pressed',String(corrida));$('modoResumo').textContent=corrida?'Corrida':'Livre';$('tempoResumo').textContent=corrida?'3 voltas':'∞';$('tempoInfo').firstChild.textContent=corrida?'CORRIDA ':'TEMPO ';$('modoNota').textContent=corrida?'Complete 3 voltas no circuito oval antes dos 2 rivais.':'Drifte no Pátio sem limite de tempo; volte ao menu quando quiser.';$('go').textContent=corrida?'Largar corrida':'Jogar agora';pistaCorrida.visible=corrida}
+$('modoLivre').onclick=()=>selecionarModo('livre');$('modoCorrida').onclick=()=>selecionarModo('corrida');$('tabRoyale').onclick=()=>{$('pRoyale').hidden=false;$('tabRoyale').setAttribute('aria-selected','true')};
 function atualizaBotaoSom(){$('toggleSom').textContent=somLigado?'Som: ligado':'Som: desligado';$('toggleSom').setAttribute('aria-pressed',String(somLigado))}
 $('toggleSom').onclick=()=>{somLigado=!somLigado;try{localStorage.setItem('somLigado',String(somLigado))}catch(e){}atualizaBotaoSom();if(somLigado&&rodando)ligarAudio();else silenciarAudio()};
 atualizaBotaoSom();renderPerfil();
-$('go').onclick=()=>{if(!save.perfil.criada){$('msg').textContent='Crie sua conta local antes de entrar no jogo.';$('nomePerfil').focus();return}document.activeElement.blur();ligarAudio();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true;ligarAudio()};
-reset();requestAnimationFrame(laco);
+$('go').onclick=()=>{document.activeElement.blur();ligarAudio();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true;ligarAudio()};
+selecionarModo('livre');reset();requestAnimationFrame(laco);
 </script>
 </body>
 </html>
