@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drift no Pátio</title>
+<meta name="claude:search" content="Jogo de drift de carro em 3D visto de cima. O jogador derrapa num pátio de asfalto, soma pontos com combos e desvia de cones em partidas de 60 segundos. Funciona com toque ou teclado.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden;background:#24262c;color:#fff;font-family:Bungee,Impact,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0;display:flex;justify-content:space-between;pointer-events:none;font-size:20px;text-shadow:2px 2px #000}
+#combo{position:fixed;top:18%;width:100%;text-align:center;color:#ffc400;font-size:28px;pointer-events:none;text-shadow:3px 3px #000}
+.b{position:fixed;bottom:0;margin-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);width:76px;height:76px;border-radius:50%;border:3px solid #fff8;background:#0006;color:#fff;font:24px Bungee,sans-serif;touch-action:none}
+#esq{left:16px}#dir{left:104px}#mao{right:16px;width:96px;height:96px;font-size:15px;border-color:#ffc400}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000b;text-align:center;padding:24px}
+#menu h1{margin:0;font-size:40px;color:#ffc400}
+#menu p{margin:0;font:16px/1.5 system-ui,sans-serif;max-width:32ch}
+#go{font:20px Bungee,sans-serif;background:#ffc400;color:#000;border:0;border-radius:8px;padding:14px 28px}
+.sem-toque .b{display:none}
+#menu{justify-content:safe center;overflow-y:auto;touch-action:pan-y;gap:12px}
+#carros{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(340px,100%)}
+#carros button,#usar,#sair{font:13px Bungee,sans-serif;color:#fff;background:#24262c;border:3px solid #555;border-radius:8px;padding:10px}
+#carros button[aria-pressed=true]{border-color:#ffc400}
+.linha{display:flex;gap:8px;width:min(340px,100%)}
+input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
+#ace{right:16px;width:96px;height:96px;font-size:15px;border-color:#4ade80}
+#mao{right:16px;bottom:108px;width:80px;height:80px}
+#sair{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none}
+#som{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 46px);display:none;text-align:right;font:13px system-ui,sans-serif}
+#som iframe{display:block;border:0;width:200px;height:120px}#som a{color:#ffc400}
+.abas{display:flex;gap:8px}.abas button{font:14px Bungee,sans-serif;background:none;border:0;border-bottom:4px solid #555;color:#fff;padding:8px 18px}
+.abas button[aria-selected=true]{border-color:#ffc400;color:#ffc400}
+.aba{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(340px,100%)}
+[hidden]{display:none!important}#abrir{color:#ffc400;font:14px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="pts">0</span><span id="tempo">60s</span></div>
+<div id="combo"></div>
+<button class="b" id="esq" aria-label="Virar à esquerda">◀</button>
+<button class="b" id="dir" aria-label="Virar à direita">▶</button>
+<button class="b" id="mao">DRIFT</button>
+<button class="b" id="ace">ACEL</button>
+<button id="sair">Lobby</button>
+
+<div id="menu">
+<h1>Drift no Pátio</h1>
+<p id="msg">Segure ACEL, vire e use DRIFT para derrapar. Bater em cone ou muro zera o combo.<br><br>Teclado: W ou ↑ acelera, A/D ou setas viram, espaço drift.<br>Controle: gatilho direito acelera, A/✕ drift.</p>
+<div id="saldo" style="color:#ffc400"></div>
+<div class="abas" role="tablist"><button id="tCarros" role="tab" aria-selected="true">Carros</button><button id="tCod" role="tab" aria-selected="false">Códigos</button></div>
+<div class="aba" id="pCarros"><div id="carros"></div></div>
+<div class="aba" id="pCod" hidden>
+<div class="linha"><input id="cod" placeholder="Digite o código" autocomplete="off" aria-label="Código"><button id="usar">Resgatar</button></div>
+</div>
+<button id="go">Jogar</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),cv=$('c');
+const M=1600,T=THREE;
+const rd=new T.WebGLRenderer({canvas:cv,antialias:true});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));rd.shadowMap.enabled=true;
+const cena=new T.Scene();cena.background=new T.Color(0x17181c);
+const cam=new T.PerspectiveCamera(45,1,10,4000);
+cena.add(new T.HemisphereLight(0xffffff,0x334455,.75));
+const sol=new T.DirectionalLight(0xffffff,.65);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);
+Object.assign(sol.shadow.camera,{left:-500,right:500,top:500,bottom:-500,far:2000});cena.add(sol,sol.target);
+const mat=c=>new T.MeshLambertMaterial({color:c});
+function caixa(w,h,d,c,x,y,z,pai=cena){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;pai.add(m);return m}
+caixa(M,10,M,0x3a3d45,M/2,-5,M/2).castShadow=false;
+for(let i=200;i<M;i+=200){caixa(3,1,M,0x50535c,i,0,M/2);caixa(M,1,3,0x50535c,M/2,0,i)}
+for(let i=0;i<M;i+=80){const c=(i/80)%2?0xe5322d:0xffffff;for(const p of[0,M]){caixa(80,24,16,c,i+40,12,p);caixa(16,24,80,c,p,12,i+40)}}
+const carro=new T.Group();cena.add(carro);
+caixa(42,9,22,0xffc400,0,10,0,carro);caixa(19,9,19,0x1b2a3a,-4,19,0,carro);caixa(15,2,17,0xffc400,-5,24,0,carro);
+caixa(4,3,22,0x222222,-20,19,0,carro);
+for(const z of[-7,7]){caixa(2,4,5,0xffffff,21,11,z,carro);caixa(2,4,5,0xe5322d,-21,11,z,carro)}
+const roda=new T.CylinderGeometry(6,6,6,14);roda.rotateX(Math.PI/2);
+const rodas=[];for(const x of[13,-13])for(const z of[-12,12]){const r=new T.Mesh(roda,mat(0x0a0a0a));r.position.set(x,6,z);r.castShadow=true;carro.add(r);rodas.push(r)}
+const cg=new T.ConeGeometry(10,26,14),meshCones=[];
+for(let i=0;i<28;i++){const m=new T.Mesh(cg,mat(0xff6a00));m.castShadow=true;cena.add(m);meshCones.push(m)}
+const NM=1500,mg=new T.BoxGeometry(8,.6,6),marcas=new T.InstancedMesh(mg,mat(0x17181c),NM),aux=new T.Object3D();marcas.frustumCulled=false;cena.add(marcas);let nm=0;
+function marca(x,z,a){aux.position.set(x,.8,z);aux.rotation.y=-a;aux.updateMatrix();marcas.setMatrixAt(nm++%NM,aux.matrix);marcas.count=Math.min(nm,NM);marcas.instanceMatrix.needsUpdate=true}
+let W,H,car,cones,pts,combo,mult,tempo,rodando=false,ultimo=0,parado=0,rec=0;
+try{rec=+localStorage.getItem('rec')||0}catch(e){}
+function tam(){W=innerWidth;H=cv.clientHeight;rd.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+addEventListener('resize',tam);tam();
+const k={};
+const mapa={ArrowUp:'ace',KeyW:'ace',ArrowLeft:'esq',ArrowRight:'dir',KeyA:'esq',KeyD:'dir',Space:'mao',ShiftLeft:'mao',ShiftRight:'mao'};
+const toque=sim=>document.body.classList.toggle('sem-toque',!sim);
+toque(!matchMedia('(pointer:fine)').matches);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')toque(true)});
+onkeydown=e=>{if(e.target.tagName==='INPUT')return;toque(false);if(e.code==='Enter'&&!rodando){e.preventDefault();if(!e.repeat)$('go').click();return}const a=mapa[e.code];if(a){k[a]=1;e.preventDefault()}};
+onkeyup=e=>{const a=mapa[e.code];if(a)k[a]=0};
+const antes={};let fimEm=0;
+function controle(){
+let p;try{p=[...navigator.getGamepads()].find(x=>x)}catch(e){}
+const b=i=>!!(p&&p.buttons[i]&&p.buttons[i].pressed),x=p?p.axes[0]:0;
+const agora={esq:x<-.3||b(14),dir:x>.3||b(15),mao:b(0),ace:b(7),go:b(0)||b(9)};
+if(Object.values(agora).some(v=>v))toque(false);
+for(const i of['esq','dir','mao','ace'])if(agora[i]!==!!antes[i])k[i]=agora[i]?1:0;
+if(agora.go&&!antes.go&&!rodando&&performance.now()-fimEm>800)$('go').click();
+Object.assign(antes,agora)}
+for(const id of['esq','dir','mao','ace']){const b=$(id);
+b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);k[id]=1};
+b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>k[id]=0}
+function reset(){
+car={x:M/2,y:M/2,a:-Math.PI/2,vx:0,vy:0};
+cones=[];while(cones.length<28){const x=100+Math.random()*(M-200),y=100+Math.random()*(M-200);if(Math.hypot(x-M/2,y-M/2)>220)cones.push({x,y})}
+pts=combo=parado=0;mult=1;tempo=60;nm=0;marcas.count=0}
+function perde(){combo=0;mult=1;parado=0}
+function passo(dt){
+const vira=(k.dir?1:0)-(k.esq?1:0);
+let fx=Math.cos(car.a),fy=Math.sin(car.a);
+let frente=car.vx*fx+car.vy*fy,lado=-car.vx*fy+car.vy*fx;
+car.a+=vira*(k.mao?3.6:2.7)*C.giro*Math.min(1,Math.hypot(car.vx,car.vy)/150)*dt;
+if(k.ace)frente+=(k.mao?260:370)*C.acel*dt;frente*=Math.exp(-.75*dt);
+lado*=Math.exp(-(k.mao?C.solta:5)*dt);
+car.vx=fx*frente-fy*lado;car.vy=fy*frente+fx*lado;
+fx=Math.cos(car.a);fy=Math.sin(car.a);
+car.x+=car.vx*dt;car.y+=car.vy*dt;
+for(const e of['x','y']){if(car[e]<20||car[e]>M-20){car[e]=Math.max(20,Math.min(M-20,car[e]));car['v'+e]*=-.4;perde()}}
+for(const c of cones){const dx=c.x-car.x,dy=c.y-car.y;if(Math.hypot(dx,dy)<24){c.x+=dx*2;c.y+=dy*2;car.vx*=.6;car.vy*=.6;perde()}}
+const vel=Math.hypot(car.vx,car.vy),ang=Math.abs(Math.atan2(-car.vx*fy+car.vy*fx,car.vx*fx+car.vy*fy));
+if(vel>110&&ang>.28&&ang<2){
+combo+=vel*ang*dt*.4;mult=Math.min(5,1+Math.floor(combo/250));parado=0;
+for(const s of[-11,11])marca(car.x-fx*13-fy*s,car.y-fy*13+fx*s,car.a);
+}else if(combo){parado+=dt;if(parado>.8){pts+=Math.round(combo*mult);perde()}}
+tempo-=dt;
+if(tempo<=0){tempo=0;fim()}}
+function fim(){
+rodando=false;fimEm=performance.now();pts+=Math.round(combo*mult);combo=0;
+const novo=pts>rec;if(novo){rec=pts;try{localStorage.setItem('rec',rec)}catch(e){}}
+const ganho=Math.floor(pts/20);save.moedas+=ganho;grava();
+$('msg').textContent=(novo?'Novo recorde! ':'')+'Você fez '+pts+' pontos e ganhou '+ganho+' moedas. Recorde: '+rec+'.';
+$('go').textContent='Jogar de novo';$('menu').style.display='flex'}
+function desenha(){
+carro.position.set(car.x,0,car.y);carro.rotation.y=-car.a;
+const v=(k.dir?1:0)-(k.esq?1:0);rodas[0].rotation.y=rodas[1].rotation.y=-v*.45;
+cones.forEach((c,i)=>meshCones[i].position.set(c.x,13,c.y));
+const long=Math.max(1,.8/cam.aspect);
+cam.position.set(car.x,560*long,car.y+330*long);cam.lookAt(car.x,0,car.y);
+sol.position.set(car.x-250,600,car.y-150);sol.target.position.set(car.x,0,car.y);
+rd.render(cena,cam)}
+function laco(t){
+const dt=Math.min(.033,(t-ultimo)/1000);ultimo=t;
+controle();
+if(rodando)passo(dt);
+desenha();
+$('pts').textContent=pts+' pts';$('tempo').textContent=Math.ceil(tempo)+'s';
+$('combo').textContent=rodando&&combo>10?Math.round(combo)+' x'+mult:'';
+requestAnimationFrame(laco)}
+const CARROS=[
+{nome:'Canário',cor:0xffc400,acel:1,giro:1,solta:1.1},
+{nome:'Foguete',cor:0xe5322d,acel:1.25,giro:.9,solta:1.4},
+{nome:'Sabão',cor:0x2f80ed,acel:.95,giro:1.15,solta:.7},
+{nome:'Paredão',cor:0x8b3dff,acel:1.05,giro:1,solta:1,som:true}];
+let C=CARROS[0],save={moedas:0,carros:['Canário'],usados:[]};
+try{Object.assign(save,JSON.parse(localStorage.getItem('garagem')))}catch(e){}
+const PRECO={Foguete:200,'Sabão':350,'Paredão':800};
+function grava(){try{localStorage.setItem('garagem',JSON.stringify(save))}catch(e){}lista()}
+const pintura=carro.children.filter(m=>m.material.color.getHex()===0xffc400);
+const paredao=new T.Group();carro.add(paredao);
+caixa(12,14,24,0x111111,-15,24,0,paredao);
+for(const z of[-6,6]){caixa(1,8,8,0xbbbbbb,-21.5,25,z,paredao);caixa(1,4,4,0x222222,-22.2,25,z,paredao)}
+function escolhe(c){C=c;for(const m of pintura)m.material.color.setHex(c.cor);paredao.visible=!!c.som;lista()}
+function lista(){$('saldo').textContent='Moedas: '+save.moedas;
+$('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('button'),tem=save.carros.includes(c.nome);
+b.textContent=c.nome+(tem?'':' 🔒 '+PRECO[c.nome]);b.setAttribute('aria-pressed',c===C);
+b.onclick=()=>{if(!tem){const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
+save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}))}
+$('sair').onclick=()=>{rodando=false;$('sair').style.display='none';$('go').textContent='Jogar';$('menu').style.display='flex'};
+escolhe(C);
+function aba(cod){$('pCod').hidden=!cod;$('pCarros').hidden=cod;$('tCod').setAttribute('aria-selected',cod);$('tCarros').setAttribute('aria-selected',!cod)}
+$('tCarros').onclick=()=>aba(false);$('tCod').onclick=()=>aba(true);
+$('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z]/gi,'').toUpperCase();
+if(c!=='PAREDAO'&&c!=='GRANA'){$('msg').textContent='Código inválido.';return}
+if(save.usados.includes(c)){$('msg').textContent='Você já usou esse código.';return}
+save.usados.push(c);
+if(c==='GRANA'){save.moedas+=500;$('msg').textContent='Ganhou 500 moedas!'}
+else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').textContent='Paredão liberado!';escolhe(CARROS[3])}
+$('cod').value='';grava()};
+$('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
+$('go').onclick=()=>{document.activeElement.blur();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true};
+reset();requestAnimationFrame(laco);
+</script>
+</body>
+</html>
