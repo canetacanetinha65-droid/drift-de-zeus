@@ -213,7 +213,7 @@ function renderPerfil(){$('nomePerfil').value=save.perfil.nome||'';$('perfilBadg
 function escolhe(c){C=c;paredao.visible=!!c.som;solTema.visible=!!c.sol;aplicaPersonalizacao();lista()}
 function lista(){$('saldo').textContent='Moedas: '+save.moedas;
 $('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('button'),tem=save.carros.includes(c.nome);
-b.textContent=c.nome+(tem?'':c.codigo?' · código SOL123':' · '+PRECO[c.nome]+' moedas');b.setAttribute('aria-pressed',c===C);
+b.textContent=tem?(c===C?'Equipado · '+c.nome:'Equipar · '+c.nome):c.codigo?'Resgatar · SOL123':'Comprar · '+c.nome+' · '+PRECO[c.nome]+' moedas';b.setAttribute('aria-pressed',c===C);b.setAttribute('aria-label',tem?(c===C?c.nome+' equipado':'Equipar '+c.nome):c.codigo?'Resgatar SOL123 para liberar '+c.nome:'Comprar '+c.nome+' por '+PRECO[c.nome]+' moedas');
 b.onclick=()=>{if(!tem){if(c.codigo){$('msg').textContent='Use o código SOL123 para liberar este carro.';return}const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
 save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}));renderCustom();renderPerfil()}
 $('sair').onclick=()=>{if(rodando)fim();silenciarAudio();$('sair').style.display='none';$('menu').style.display='flex'};
