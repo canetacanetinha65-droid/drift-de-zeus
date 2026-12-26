@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drift de Zeus — Menu Royale</title>
-<meta name="claude:search" content="Jogo de drift no pátio com nome opcional, modo livre infinito e corridas de três voltas contra rivais. Personalize o carro, faça combos e desvie dos cones. Funciona com toque ou teclado.">
+<meta name="claude:search" content="Jogo de drift no pátio com nome opcional, modo livre infinito e corridas de três voltas contra rivais. Personalize o carro, faça combos, desvie dos cones e desbloqueie o carro solar com SOL123. Feito pela Tripulação do Sol.">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;--gold:#ffc400;--orange:#ff8a22;--line:#ffffff25}
@@ -22,7 +22,7 @@ canvas{display:block;width:100%;height:100%}
 #menu{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 14px) 13px calc(env(safe-area-inset-bottom,0px) + 14px);background:radial-gradient(ellipse at 78% 18%,#ff8a2225 0,transparent 42%),linear-gradient(135deg,#060b10f2,#141820e9 55%,#0b1019f4);backdrop-filter:blur(3px)}
 .royale-shell{width:min(620px,100%);margin:auto;padding:clamp(14px,3vw,22px);border:1px solid #ffffff31;border-radius:15px;background:linear-gradient(150deg,#17212bf0,#080e15f2);box-shadow:0 18px 65px #0009,0 0 38px #ff9a1620}
 .royale-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:9px;color:white;font:950 12px/1.15 system-ui,sans-serif;letter-spacing:.13em}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--gold);transform:skew(-8deg);background:linear-gradient(145deg,#392911,#10161c);color:var(--gold);font:1000 17px system-ui,sans-serif}.brand small{display:block;margin-top:4px;color:#a1adb7;font-size:9px;letter-spacing:.19em}.status{display:flex;align-items:flex-end;flex-direction:column;gap:4px}.status-chip{padding:6px 8px;border:1px solid #ffd23f57;border-radius:6px;background:#34240d80;color:#ffe19a;font:900 9px system-ui,sans-serif;letter-spacing:.1em;white-space:nowrap}#saldo{color:var(--gold);font:900 11px system-ui,sans-serif}
-.hero{padding:13px 0 8px}.hero-kicker{color:#ffbc43;font:900 9px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}#menu h1{margin:7px 0 4px;color:#fff;font:1000 clamp(30px,7vw,43px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}#msg{min-height:19px;margin:0;color:#b4c0ca;font:12px/1.45 system-ui,sans-serif}
+.hero{padding:13px 0 8px}.hero-kicker{color:#ffbc43;font:900 9px system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}.hero-kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#ff8a22;box-shadow:0 0 10px #ff8a22}#menu h1{margin:7px 0 4px;color:#fff;font:1000 clamp(30px,7vw,43px)/.98 system-ui,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 3px 22px #000}#menu h1 span{color:var(--gold)}#msg{min-height:19px;margin:0;color:#b4c0ca;font:12px/1.45 system-ui,sans-serif}.sun-credit{margin:3px 0 0;color:#ffcf55;font:900 9px system-ui,sans-serif;letter-spacing:.08em}
 .abas{display:flex;margin:9px 0 10px;border-bottom:1px solid var(--line)}.abas button{padding:8px 11px;border:0;border-bottom:2px solid var(--gold);background:none;color:var(--gold);font:900 9px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.mode-options button{min-height:38px;padding:8px 6px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#c4ced6;font:800 10px system-ui,sans-serif}.mode-options button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}.mode-card .profile-note{display:block;grid-column:auto;margin-top:5px}
 .aba{display:flex;flex-direction:column;gap:9px;width:100%}.profile-card{display:grid;grid-template-columns:37px minmax(0,1fr);gap:5px 9px;align-items:center;padding:9px 10px;border:1px solid #ffffff20;border-radius:9px;background:#050a10a6}.profile-icon{grid-row:1/4;display:grid;place-items:center;width:35px;height:35px;border-radius:8px;background:linear-gradient(145deg,#ffd23f,#ff8427);color:#14100a;font:1000 15px system-ui,sans-serif}.profile-label,.section-title{color:#a5b1ba;font:900 9px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}.profile-line{display:flex;gap:6px;grid-column:2}.profile-line input{min-width:0;flex:1;padding:7px 8px;border:1px solid #ffffff2c;border-radius:6px;background:#0b1118;color:#fff;font:13px system-ui,sans-serif;user-select:text;-webkit-user-select:text}.profile-line button{padding:7px 9px;border:1px solid #ffd23f77;border-radius:6px;background:#29210e;color:#ffd23f;font:800 10px system-ui,sans-serif}.profile-note{grid-column:2;color:#74818c;font:9px system-ui,sans-serif}.section-title{margin:1px 0 6px}
 #carros{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#carros button,#usar{min-height:34px;padding:7px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#fff;font:800 10px system-ui,sans-serif}#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
@@ -50,7 +50,7 @@ canvas{display:block;width:100%;height:100%}
       <div class="brand"><span class="brand-mark">DZ</span><span>DRIFT DE ZEUS<small>ARENA DO PÁTIO</small></span></div>
       <div class="status"><span class="status-chip">MODO LIVRE · SOLO</span><span id="perfilBadge">Visitante</span><div id="saldo">Moedas: 0</div></div>
     </header>
-    <section class="hero"><div class="hero-kicker">Menu Royale · escolha seu modo</div><h1>DRIFT <span>ROYALE</span></h1><p id="msg">Escolha entre drift livre e corrida. Nome é opcional.</p></section>
+    <section class="hero"><div class="hero-kicker">Menu Royale · escolha seu modo</div><h1>DRIFT <span>ROYALE</span></h1><p id="msg">Escolha entre drift livre e corrida. Nome é opcional.</p><p class="sun-credit">Feito pela Tripulação do Sol</p></section>
     <div class="abas" role="tablist" aria-label="Menu principal"><button id="tabRoyale" role="tab" aria-selected="true">Menu Royale</button></div>
     <div class="aba" id="pRoyale" role="tabpanel">
       <section class="mode-card"><div class="section-title">Modo de jogo</div><div class="mode-options"><button type="button" id="modoLivre" aria-pressed="true">Drift livre · ∞</button><button type="button" id="modoCorrida" aria-pressed="false">Corrida · 3 voltas</button></div><small class="profile-note" id="modoNota">Drifte no Pátio sem limite de tempo.</small></section>
@@ -188,7 +188,7 @@ const CARROS=[
 {nome:'Canário',cor:0xffc400,acel:1,giro:1,solta:1.1},
 {nome:'Foguete',cor:0xe5322d,acel:1.25,giro:.9,solta:1.4},
 {nome:'Sabão',cor:0x2f80ed,acel:.95,giro:1.15,solta:.7},
-{nome:'Paredão',cor:0x8b3dff,acel:1.05,giro:1,solta:1,som:true}];
+{nome:'Paredão',cor:0x8b3dff,acel:1.05,giro:1,solta:1,som:true},{nome:'Sol de Zeus',cor:0xffa600,acel:1.08,giro:1.12,solta:1.12,sol:true,codigo:'SOL123'}];
 let C=CARROS[0],save={moedas:0,carros:['Canário'],usados:[],perfil:null,personalizacoes:{}};
 try{Object.assign(save,JSON.parse(localStorage.getItem('garagem')))}catch(e){}
 if(!Array.isArray(save.carros))save.carros=['Canário'];if(!Array.isArray(save.usados))save.usados=[];if(!save.personalizacoes||typeof save.personalizacoes!=='object')save.personalizacoes={};
@@ -200,26 +200,28 @@ const pintura=carro.children.filter(m=>m.material.color.getHex()===0xffc400);
 const paredao=new T.Group();carro.add(paredao);
 caixa(12,14,24,0x111111,-15,24,0,paredao);
 for(const z of[-6,6]){caixa(1,8,8,0xbbbbbb,-21.5,25,z,paredao);caixa(1,4,4,0x222222,-22.2,25,z,paredao)}
+const solTema=new T.Group();carro.add(solTema);const discoSol=new T.Mesh(new T.CylinderGeometry(5,5,1.8,16),new T.MeshLambertMaterial({color:0xffa600}));discoSol.position.set(-5,26,0);solTema.add(discoSol);const centroSol=new T.Mesh(new T.SphereGeometry(2.3,12,8),new T.MeshLambertMaterial({color:0xfff2ac}));centroSol.position.set(-5,28,0);solTema.add(centroSol);for(let i=0;i<8;i++){const a=i*Math.PI/4;const raio=caixa(3.2,1.2,1.8,0xffe15c,-5+Math.cos(a)*7.3,26,Math.sin(a)*7.3,solTema);raio.rotation.y=a}solTema.visible=false;
 const CORES_CARRO=[{nome:'Amarelo',cor:0xffc400},{nome:'Vermelho',cor:0xe5322d},{nome:'Azul',cor:0x2f80ed},{nome:'Verde',cor:0x36a86b},{nome:'Roxo',cor:0x8b3dff},{nome:'Branco',cor:0xe8e8e8}];
 const CORES_RODA=[{nome:'Preta',cor:0x111111},{nome:'Prata',cor:0xb8c1c8},{nome:'Bronze',cor:0x9a6035}];
 function confCarro(){if(!save.personalizacoes[C.nome])save.personalizacoes[C.nome]={cor:C.cor,roda:0x111111};return save.personalizacoes[C.nome]}
 function aplicaPersonalizacao(){const x=confCarro();for(const m of pintura)m.material.color.setHex(x.cor??C.cor);for(const r of rodas)r.material.color.setHex(x.roda??0x111111)}
 function renderCustom(){if(!$('cores'))return;const x=confCarro();$('cores').replaceChildren(...CORES_CARRO.map(o=>{const b=document.createElement('button');b.type='button';b.className='paint-option';b.title=o.nome;b.setAttribute('aria-label','Pintura '+o.nome);b.setAttribute('aria-pressed',(x.cor??C.cor)===o.cor);b.style.background='#'+o.cor.toString(16).padStart(6,'0');b.onclick=()=>{confCarro().cor=o.cor;aplicaPersonalizacao();grava()};return b}));$('coresRodas').replaceChildren(...CORES_RODA.map(o=>{const b=document.createElement('button');b.type='button';b.className='wheel-option';b.textContent=o.nome;b.setAttribute('aria-pressed',(x.roda??0x111111)===o.cor);b.onclick=()=>{confCarro().roda=o.cor;aplicaPersonalizacao();grava()};return b}))}
 function renderPerfil(){$('nomePerfil').value=save.perfil.nome||'';$('perfilBadge').textContent=save.perfil.nome||'Visitante';$('salvarPerfil').textContent='Salvar nome';$('perfilNota').textContent='Nome opcional · fica salvo só neste aparelho.'}
-function escolhe(c){C=c;paredao.visible=!!c.som;aplicaPersonalizacao();lista()}
+function escolhe(c){C=c;paredao.visible=!!c.som;solTema.visible=!!c.sol;aplicaPersonalizacao();lista()}
 function lista(){$('saldo').textContent='Moedas: '+save.moedas;
 $('carros').replaceChildren(...CARROS.map(c=>{const b=document.createElement('button'),tem=save.carros.includes(c.nome);
-b.textContent=c.nome+(tem?'':' · '+PRECO[c.nome]+' moedas');b.setAttribute('aria-pressed',c===C);
-b.onclick=()=>{if(!tem){const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
+b.textContent=c.nome+(tem?'':c.codigo?' · código SOL123':' · '+PRECO[c.nome]+' moedas');b.setAttribute('aria-pressed',c===C);
+b.onclick=()=>{if(!tem){if(c.codigo){$('msg').textContent='Use o código SOL123 para liberar este carro.';return}const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
 save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}));renderCustom();renderPerfil()}
 $('sair').onclick=()=>{if(rodando)fim();silenciarAudio();$('sair').style.display='none';$('menu').style.display='flex'};
 escolhe(C);
-$('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z]/gi,'').toUpperCase();
-if(c!=='PAREDAO'&&c!=='GRANA'){$('msg').textContent='Código inválido.';return}
+$('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z0-9]/gi,'').toUpperCase();
+if(!['PAREDAO','GRANA','SOL123'].includes(c)){$('msg').textContent='Código inválido.';return}
 if(save.usados.includes(c)){$('msg').textContent='Você já usou esse código.';return}
 save.usados.push(c);
 if(c==='GRANA'){save.moedas+=500;$('msg').textContent='Ganhou 500 moedas!'}
-else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').textContent='Paredão liberado!';escolhe(CARROS[3])}
+else if(c==='SOL123'){if(!save.carros.includes('Sol de Zeus'))save.carros.push('Sol de Zeus');$('msg').textContent='Sol de Zeus liberado!';escolhe(CARROS.find(x=>x.sol))}
+else{if(!save.carros.includes('Paredão'))save.carros.push('Paredão');$('msg').textContent='Paredão liberado!';escolhe(CARROS.find(x=>x.nome==='Paredão'))}
 $('cod').value='';grava()};
 $('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
 
