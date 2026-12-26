@@ -13,7 +13,7 @@ Abra `index.html` em um navegador moderno com suporte a WebGL e conexão à inte
 - **Espaço** ou **Shift**: derrapar
 - **Celular/tablet**: use os controles na tela
 
-O modo **Drift livre** não tem cronômetro nem encerramento automático. Também há o modo **Corrida**, com três voltas contra dois rivais. Use **Menu Royale** para voltar ao menu; pontuação e moedas são salvas ao sair.
+O modo **Drift livre** não tem cronômetro nem encerramento automático. Também há o modo **Corrida**, com três voltas contra dois bots locais. Antes da largada, há uma espera de 15 segundos e os bots entram ao fim da contagem; ainda não é uma fila online. Use **Menu Royale** para voltar ao menu; pontuação e moedas são salvas ao sair.
 
 ## Menu Royale
 

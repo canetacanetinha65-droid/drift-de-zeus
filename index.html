@@ -28,7 +28,7 @@ canvas{display:block;width:100%;height:100%}
 #carros{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#carros button,#usar{min-height:34px;padding:7px;border:1px solid #ffffff31;border-radius:6px;background:#111a22;color:#fff;font:800 10px system-ui,sans-serif}#carros button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#33280d}
 .options{display:flex;flex-wrap:wrap;gap:6px}.paint-option{width:27px;height:27px;border:2px solid #ffffff4a;border-radius:50%;padding:0}.paint-option[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}.wheel-option{padding:6px 8px;border:1px solid #ffffff29;border-radius:6px;background:#111a22;color:#bdc7d0;font:800 9px system-ui,sans-serif}.wheel-option[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.custom-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.custom-row .section-title{margin:0}
 .linha{display:flex;gap:7px;width:100%}input#cod{flex:1;min-width:0;padding:9px;border:1px solid #ffffff34;border-radius:6px;background:#080e14;color:#fff;font:14px system-ui,sans-serif;user-select:text;-webkit-user-select:text}#usar{padding:7px 11px;border-color:#ffc400;color:#ffc400}
-.match-info{display:flex;justify-content:space-between;gap:5px;padding:8px 9px;border:1px solid #ffffff1c;border-radius:6px;background:#050a10aa;color:#9ba8b2;font:9px system-ui,sans-serif}.match-info strong{color:#fff}
+.match-info{display:flex;justify-content:space-between;gap:5px;padding:8px 9px;border:1px solid #ffffff1c;border-radius:6px;background:#050a10aa;color:#9ba8b2;font:9px system-ui,sans-serif}.match-info strong{color:#fff}.race-wait{position:fixed;z-index:6;inset:0;display:grid;place-items:center;padding:20px;background:#05090fe8;touch-action:manipulation}.race-wait[hidden]{display:none}.race-wait-card{width:min(390px,100%);padding:22px;border:1px solid #ffc40088;border-radius:12px;background:#101820;color:#fff;text-align:center;box-shadow:0 12px 45px #000b}.race-wait-card>strong{display:block;color:#ffd34d;font:1000 18px system-ui,sans-serif}.race-wait-card p{margin:10px 0;color:#d1d7de;font:13px/1.45 system-ui,sans-serif}.race-wait-card p b{color:#ffc400;font-size:23px}.race-wait-card small{display:block;color:#9aa6b1;font:10px/1.4 system-ui,sans-serif}.race-wait-card button{margin-top:15px;padding:9px 14px;border:1px solid #ffffff44;border-radius:7px;background:#17222d;color:#fff;font:800 12px system-ui,sans-serif}
 #go{width:100%;min-height:48px;margin-top:10px;padding:11px 16px;border:0;border-radius:7px;background:linear-gradient(100deg,#ffd02f,#ff8427);color:#171006;font:1000 15px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 7px 23px #ff982b38}#go:active{transform:translateY(1px)}
 @media(max-width:390px){.royale-shell{padding:12px}.profile-card{padding:7px}.match-info{font-size:8px}}
 </style>
@@ -64,6 +64,7 @@ canvas{display:block;width:100%;height:100%}
     <button id="go">Jogar agora</button>
   </div>
 </div>
+<div id="esperaBots" class="race-wait" hidden><div class="race-wait-card"><strong id="estadoBots">Preparando corrida</strong><p><span id="textoBots">Bots locais entram em</span><br><b id="contagemBots">15</b> segundos</p><small>Por enquanto, esta é uma espera local; jogadores online ainda não entram nesta sala.</small><button id="cancelarBots" type="button">Cancelar corrida</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('c');
@@ -96,6 +97,7 @@ const NM=1500,mg=new T.BoxGeometry(8,.6,6),marcas=new T.InstancedMesh(mg,mat(0x1
 function marca(x,z,a){aux.position.set(x,.8,z);aux.rotation.y=-a;aux.updateMatrix();marcas.setMatrixAt(nm++%NM,aux.matrix);marcas.count=Math.min(nm,NM);marcas.instanceMatrix.needsUpdate=true}
 let W,H,car,cones,pts,combo,mult,rodando=false,ultimo=0,parado=0,rec=0;
 let modoJogo='livre',volta=0,checkpoint=0,tempoCorrida=0,posicaoCorrida=1,resultadoCorrida='';
+let aguardandoBots=false,tempoEsperaBots=15;
 const checkpointsCorrida=[{x:1190,z:800},{x:800,z:1110},{x:410,z:800},{x:800,z:490}];
 try{rec=+localStorage.getItem('rec')||0}catch(e){}
 function tam(){W=innerWidth;H=cv.clientHeight;rd.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
@@ -122,7 +124,7 @@ const mapa={ArrowUp:'ace',KeyW:'ace',ArrowLeft:'esq',ArrowRight:'dir',KeyA:'esq'
 const toque=sim=>document.body.classList.toggle('sem-toque',!sim);
 toque(!matchMedia('(pointer:fine)').matches);
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch')toque(true)});
-onkeydown=e=>{if(e.target.tagName==='INPUT')return;toque(false);if(e.code==='Enter'&&!rodando){e.preventDefault();if(!e.repeat)$('go').click();return}const a=mapa[e.code];if(a){k[a]=1;e.preventDefault()}};
+onkeydown=e=>{if(aguardandoBots){if(e.code==='Escape'){$('cancelarBots').click();e.preventDefault()}return}if(e.target.tagName==='INPUT')return;toque(false);if(e.code==='Enter'&&!rodando){e.preventDefault();if(!e.repeat)$('go').click();return}const a=mapa[e.code];if(a){k[a]=1;e.preventDefault()}};
 onkeyup=e=>{const a=mapa[e.code];if(a)k[a]=0};
 const antes={};let fimEm=0;
 function controle(){
@@ -131,7 +133,7 @@ const b=i=>!!(p&&p.buttons[i]&&p.buttons[i].pressed),x=p?p.axes[0]:0;
 const agora={esq:x<-.3||b(14),dir:x>.3||b(15),mao:b(0),ace:b(7),go:b(0)||b(9)};
 if(Object.values(agora).some(v=>v))toque(false);
 for(const i of['esq','dir','mao','ace'])if(agora[i]!==!!antes[i])k[i]=agora[i]?1:0;
-if(agora.go&&!antes.go&&!rodando&&performance.now()-fimEm>800)$('go').click();
+if(agora.go&&!antes.go&&!rodando&&!aguardandoBots&&performance.now()-fimEm>800)$('go').click();
 Object.assign(antes,agora)}
 for(const id of['esq','dir','mao','ace']){const b=$(id);
 b.onpointerdown=e=>{e.preventDefault();k[id]=1;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(err){}};
@@ -178,6 +180,7 @@ sol.position.set(car.x-250,600,car.y-150);sol.target.position.set(car.x,0,car.y)
 rd.render(cena,cam)}
 function laco(t){
 const dt=Math.min(.033,(t-ultimo)/1000);ultimo=t;
+if(aguardandoBots)atualizarEsperaBots(dt);
 controle();
 if(rodando)passo(dt);
 desenha();
@@ -214,6 +217,7 @@ b.textContent=c.nome+(tem?'':c.codigo?' · código SOL123':' · '+PRECO[c.nome]+
 b.onclick=()=>{if(!tem){if(c.codigo){$('msg').textContent='Use o código SOL123 para liberar este carro.';return}const falta=PRECO[c.nome]-save.moedas;if(falta>0){$('msg').textContent='Faltam '+falta+' moedas.';return}
 save.moedas-=PRECO[c.nome];save.carros.push(c.nome);$('msg').textContent=c.nome+' comprado!'}escolhe(c);grava()};return b}));renderCustom();renderPerfil()}
 $('sair').onclick=()=>{if(rodando)fim();silenciarAudio();$('sair').style.display='none';$('menu').style.display='flex'};
+$('cancelarBots').onclick=()=>{if(!aguardandoBots)return;aguardandoBots=false;rodando=false;for(const i in k)k[i]=0;for(const r of rivais)r.mesh.visible=false;pistaCorrida.visible=false;$('esperaBots').hidden=true;$('cancelarBots').hidden=false;$('menu').style.display='flex';$('sair').style.display='none';fimEm=performance.now()};
 escolhe(C);
 $('usar').onclick=()=>{const c=$('cod').value.normalize('NFD').replace(/[^a-z0-9]/gi,'').toUpperCase();
 if(!['PAREDAO','GRANA','SOL123'].includes(c)){$('msg').textContent='Código inválido.';return}
@@ -227,12 +231,13 @@ $('cod').onkeydown=e=>{if(e.key==='Enter')$('usar').click()};
 
 $('salvarPerfil').onclick=()=>{const nome=$('nomePerfil').value.trim().slice(0,18);save.perfil.nome=nome;grava();$('msg').textContent=nome?'Nome salvo neste aparelho.':'Você está jogando como visitante.'};
 $('nomePerfil').onkeydown=e=>{if(e.key==='Enter')$('salvarPerfil').click()};
-function selecionarModo(m){modoJogo=m;const corrida=m==='corrida';$('modoLivre').setAttribute('aria-pressed',String(!corrida));$('modoCorrida').setAttribute('aria-pressed',String(corrida));$('modoResumo').textContent=corrida?'Corrida':'Livre';$('tempoResumo').textContent=corrida?'3 voltas':'∞';$('tempoInfo').firstChild.textContent=corrida?'CORRIDA ':'TEMPO ';$('modoNota').textContent=corrida?'Complete 3 voltas no circuito oval antes dos 2 rivais.':'Drifte no Pátio sem limite de tempo; volte ao menu quando quiser.';$('go').textContent=corrida?'Largar corrida':'Jogar agora';pistaCorrida.visible=corrida}
+function selecionarModo(m){modoJogo=m;const corrida=m==='corrida';$('modoLivre').setAttribute('aria-pressed',String(!corrida));$('modoCorrida').setAttribute('aria-pressed',String(corrida));$('modoResumo').textContent=corrida?'Corrida':'Livre';$('tempoResumo').textContent=corrida?'3 voltas':'∞';$('tempoInfo').firstChild.textContent=corrida?'CORRIDA ':'TEMPO ';$('modoNota').textContent=corrida?'Complete 3 voltas no oval; aguarde 15 s e os bots locais entram na corrida.':'Drifte no Pátio sem limite de tempo; volte ao menu quando quiser.';$('go').textContent=corrida?'Largar corrida':'Jogar agora';pistaCorrida.visible=corrida}
 $('modoLivre').onclick=()=>selecionarModo('livre');$('modoCorrida').onclick=()=>selecionarModo('corrida');$('tabRoyale').onclick=()=>{$('pRoyale').hidden=false;$('tabRoyale').setAttribute('aria-selected','true')};
 function atualizaBotaoSom(){$('toggleSom').textContent=somLigado?'Som: ligado':'Som: desligado';$('toggleSom').setAttribute('aria-pressed',String(somLigado))}
 $('toggleSom').onclick=()=>{somLigado=!somLigado;try{localStorage.setItem('somLigado',String(somLigado))}catch(e){}atualizaBotaoSom();if(somLigado&&rodando)ligarAudio();else silenciarAudio()};
 atualizaBotaoSom();renderPerfil();
-$('go').onclick=()=>{document.activeElement.blur();ligarAudio();$('sair').style.display='block';reset();for(const i in k)k[i]=0;$('menu').style.display='none';rodando=true;ligarAudio()};
+function atualizarEsperaBots(dt){if(!aguardandoBots)return;tempoEsperaBots=Math.max(0,tempoEsperaBots-dt);$('contagemBots').textContent=Math.ceil(tempoEsperaBots);if(tempoEsperaBots===0){aguardandoBots=false;for(const i in k)k[i]=0;for(const r of rivais)r.mesh.visible=true;rodando=true;fimEm=performance.now();$('estadoBots').textContent='Bots locais na pista!';$('textoBots').textContent='Ninguém entrou. Largada contra os bots!';$('contagemBots').textContent='GO!';$('cancelarBots').hidden=true;ligarAudio();setTimeout(()=>{$('esperaBots').hidden=true;$('cancelarBots').hidden=false},1300)}}
+$('go').onclick=()=>{if(aguardandoBots)return;document.activeElement.blur();ligarAudio();reset();for(const i in k)k[i]=0;$('menu').style.display='none';if(modoJogo==='corrida'){rodando=false;aguardandoBots=true;tempoEsperaBots=15;for(const r of rivais)r.mesh.visible=false;$('estadoBots').textContent='Preparando corrida';$('textoBots').textContent='Bots locais entram em';$('contagemBots').textContent='15';$('cancelarBots').hidden=false;$('esperaBots').hidden=false;$('sair').style.display='none';return}$('sair').style.display='block';rodando=true;ligarAudio()};
 selecionarModo('livre');reset();requestAnimationFrame(laco);
 </script>
 </body>
